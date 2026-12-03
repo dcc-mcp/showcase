@@ -145,7 +145,7 @@ not substitute for browser acceptance.
 ## Brand gallery
 
 The [brand gallery](https://dcc-mcp.github.io/showcase/brands/) separately
-selects resources without changing the twelve-case collection. The first core
+selects resources independently of the selected case collection. The first core
 release contains eight verified files. Incremental batches add Maya,
 3ds Max, Blender, Houdini, ZBrush, Photoshop, MotionBuilder, Nuke and OpenUSD
 families with 16 files each, plus three actual core currentColor SVGs:
