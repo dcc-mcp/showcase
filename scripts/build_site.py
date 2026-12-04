@@ -519,7 +519,7 @@ def detail_page(case: dict, root: str, next_case: dict | None = None, demo=None)
                     case["summary"][:220], "cases/%s/" % case["slug"], case["cover"], root, case_metadata(case))
     return """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-%s<meta name="theme-color" content="#101311">
+%s<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="../../assets/site.css"><script src="../../assets/detail.js" defer></script></head>
 <body><a class="skip-link" href="#goal">跳到案例内容</a>
 <header class="site-header wrap"><a class="brand" href="../../" aria-label="DCC-MCP Showcase 首页"><strong>DCC-MCP</strong><span>Showcase</span></a><nav aria-label="主导航"><a href="../../#works">作品合集</a><a href="../../agents/">Agent / Data</a><a href="https://dcc-mcp.github.io/">DCC-MCP 官网 ↗</a><a href="https://dcc-mcp.github.io/zh/agents">开始使用 ↗</a></nav></header>
