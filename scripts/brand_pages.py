@@ -98,7 +98,7 @@ def _head(title, description, path, root, items, preview, detail=None):
 def _shell(content, head, prefix):
     return '''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-%s<meta name="theme-color" content="#101311"><link rel="stylesheet" href="%sassets/site.css">
+%s<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="%sassets/site.css">
 <link rel="stylesheet" href="%sassets/brand.css"><script src="%sassets/brand.js" defer></script></head>
 <body class="brand-page"><a class="skip-link" href="#brand-content">跳到品牌内容</a>
 <header class="site-header wrap"><a class="brand" href="%s" aria-label="DCC-MCP Showcase 首页"><strong>DCC-MCP</strong><span>Showcase</span></a>
