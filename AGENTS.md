@@ -7,6 +7,10 @@ This file defines repository submission requirements; the linked Skill and
 contracts remain authoritative for production, evidence and publication data.
 
 - Publication data: [entry contract](docs/showcase/CONTRACT.md), `collection.json`.
+- Creative challenge catalog & autonomous workflow:
+  [`creative-challenges.json`](creative-challenges.json),
+  [challenge briefs](docs/creative-challenges.md), and
+  [agent contribution workflow](docs/agent-contribution-workflow.md).
 - Site work: [README build/check instructions](README.md#build-and-check) and
   [localization](docs/LOCALIZATION.md).
 - Coverage: `coverage.md` is a dated ledger, not live installation evidence.
@@ -86,6 +90,8 @@ permission to publish, merge or deploy.
 使用 Python 3.12，在仓库根目录执行：
 
 ```sh
+python scripts/test_validate_creative_challenges.py
+python scripts/validate_creative_challenges.py
 python scripts/validate_entry.py docs/showcase/<slug>
 python scripts/test_publication_intent.py
 python scripts/publication_intent.py
