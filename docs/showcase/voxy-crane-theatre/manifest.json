@@ -19,60 +19,60 @@
     },
     {
       "path": "hero.jpg",
-      "bytes": 107468,
-      "sha256": "84bd157cc6397811cc2147efa931ef13c54c65b4c02c9890d479abe21e554e0a",
+      "bytes": 104419,
+      "sha256": "25f8ae22b8a36e39e574a50c41db68b6f366238c7dd9d9b244a4076484260b78",
       "width": 1280,
       "height": 720,
       "bit_depth": 8
     },
     {
       "path": "loop.mp4",
-      "bytes": 527861,
-      "sha256": "593ab67a4ce11ddd4a0ea179b2228242ee85130a591ad53acd73a6e017fe2540",
+      "bytes": 533738,
+      "sha256": "dd813910ad97f33fd949eec0a4138786ebeac91d4939d99329d1d44e35949716",
       "width": 1280,
       "height": 720,
       "codec": "H.264",
       "frames": 24,
-      "seconds": 2,
+      "seconds": 2.0,
       "fps": 12,
       "audio": false
     },
     {
       "path": "native/cast/chick.glb",
-      "bytes": 494548,
-      "sha256": "d4d2fc1636db5650077afb3a69b49faec77c5a52241c2f943e3357989acb7e73",
+      "bytes": 551884,
+      "sha256": "5eb512cb7fe895298382615bfb42819c098b3ce0dce7a009267db046ec5dccd2",
       "container": "glTF 2.0 binary",
       "nodes": 7,
       "dependencies": []
     },
     {
       "path": "native/cast/classic.glb",
-      "bytes": 351788,
-      "sha256": "f164f005ddea1960362da4a18d71b2e7cd4e9f3987acb8f297e2387ae55e2fda",
+      "bytes": 550644,
+      "sha256": "82dcc70858a017f3e16d06aa5a7c42126d5e6478e7940e1d002defcce40876d7",
       "container": "glTF 2.0 binary",
       "nodes": 6,
       "dependencies": []
     },
     {
       "path": "native/cast/crane.glb",
-      "bytes": 191644,
-      "sha256": "1b30ecb33528d9e7119b87f2ef65788b174e7c731ed4eb257546fbd4218dbfc9",
+      "bytes": 196052,
+      "sha256": "beeebce31579990c6b487d0e4a3a04c6e20586515d7aa30f1dbcb53670347241",
       "container": "glTF 2.0 binary",
       "nodes": 5,
       "dependencies": []
     },
     {
       "path": "native/cast/fold.glb",
-      "bytes": 353908,
-      "sha256": "b9d632b142e06b9f56232f92eb645f454d1a3aee50678dd206ad0827b8cdb978",
+      "bytes": 444192,
+      "sha256": "f458fdefb9de880765202efd594b60c18b55998f7f3a1f1405c11a52867745e4",
       "container": "glTF 2.0 binary",
       "nodes": 6,
       "dependencies": []
     },
     {
       "path": "native/cast/theatre.glb",
-      "bytes": 4594648,
-      "sha256": "e0ad4a3830eaf185020eb6db1d1891ea22709d032557fd61c739f9cda510f382",
+      "bytes": 4713692,
+      "sha256": "fad83d8407c9fefd18f7442932594d0a23274ac59897c2b48dcfb80804662a01",
       "container": "glTF 2.0 binary",
       "nodes": 1,
       "dependencies": []
@@ -98,9 +98,156 @@
       "sha256": "8c4e3f2140a4054a4443c897d29f9939db5c25987055a429aeb414f4ddeb018b"
     },
     {
+      "path": "qa/after/cast-1.jpg",
+      "bytes": 190463,
+      "sha256": "bca4f411459227079ef95a7c1dc6dc3fc3383985c2e459c2dd9d4d8675aefc14",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/after/cast-2.jpg",
+      "bytes": 183939,
+      "sha256": "f6cbbd4a49da54e1fa434bca3c5309de8b54d588bd237755544f5b19402cefbc",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/after/cast.mp4",
+      "bytes": 1284875,
+      "sha256": "7f529517360954d909bcfca386126aef021d7f26003f9a5d4b2601cbb7ef5be4",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 72,
+      "seconds": 6.0,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "qa/after/stage-1.jpg",
+      "bytes": 408745,
+      "sha256": "09b5e8390c017ccb0a28bc35d62d73003209176f5357b45bed659ffe9863a0cd",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/after/stage-2.jpg",
+      "bytes": 383713,
+      "sha256": "2826834c343acae3b49c0db7abb76c9a4ffab85e6f8d7bc2f5c602a2e1595b5f",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/after/stage.mp4",
+      "bytes": 3360223,
+      "sha256": "e5ad69125e9fd458458658c671e524b9306a6dd7c26a9554805a88e63be82364",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 72,
+      "seconds": 6.0,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "qa/before/cast-1.jpg",
+      "bytes": 184143,
+      "sha256": "90dd137e158505c124aaf09b358ebb3d96a26dad39c0496c954b3fea1911a101",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/before/cast-2.jpg",
+      "bytes": 173346,
+      "sha256": "e493be4a95d8d9634cd704b301ab04f7e59fa69e49e4f234a6d08466ee187036",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/before/cast.mp4",
+      "bytes": 1191788,
+      "sha256": "2a409d86ac9b07dd9a523ae460f4a2481dc5885e760030bb3cf5b3e2d557d910",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 72,
+      "seconds": 6.0,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "qa/before/hero.jpg",
+      "bytes": 107468,
+      "sha256": "84bd157cc6397811cc2147efa931ef13c54c65b4c02c9890d479abe21e554e0a",
+      "width": 1280,
+      "height": 720,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/before/loop.mp4",
+      "bytes": 527861,
+      "sha256": "593ab67a4ce11ddd4a0ea179b2228242ee85130a591ad53acd73a6e017fe2540",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 24,
+      "seconds": 2.0,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "qa/before/manifest.json",
+      "bytes": 4151,
+      "sha256": "52a2a370cae10c28d33c587277794b1409b45228c3b2f2977a94240bd45a07fc"
+    },
+    {
+      "path": "qa/before/stage-1.jpg",
+      "bytes": 189521,
+      "sha256": "23ab2163721218a19decb1eb1f46dc2f9e3eb4f06063e502f46d9fe0dc4cfeee",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/before/stage-2.jpg",
+      "bytes": 157623,
+      "sha256": "1d8154c12036b5dbbb32cbcba22a226c5bfec3eeb53959b10cfa47b77e9e6cf5",
+      "width": 1540,
+      "height": 1304,
+      "bit_depth": 8
+    },
+    {
+      "path": "qa/before/stage.mp4",
+      "bytes": 1538778,
+      "sha256": "b053c41f93dfe44f226d4d3bf8e284c1115543d32e168bccee9f0d74d6ad38f1",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 72,
+      "seconds": 6.0,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "qa/before/validation.json",
+      "bytes": 14376,
+      "sha256": "66a14608eea01e6b56afa5d53a98324d62ba9d8591a1be685f3a88a06dcc38a5"
+    },
+    {
+      "path": "qa/README.md",
+      "bytes": 6438,
+      "sha256": "1b02652252efa4e4585b47e6b3f411b15d301f9285c28ee82610b5b4df630887"
+    },
+    {
       "path": "README.md",
-      "bytes": 5502,
-      "sha256": "e8adf4b62bcfbde638574956bd3f6c4e0aa11e33442d44223c5f29fc68628501"
+      "bytes": 5732,
+      "sha256": "742874f215efa5afd2301c0b30b98ccd5d10e9fc0e50d0ac08649e923cf62577"
     },
     {
       "path": "recipe/build.py",
@@ -109,8 +256,8 @@
     },
     {
       "path": "recipe/cast.py",
-      "bytes": 5437,
-      "sha256": "76f514d39a152796e6d2802df9ffc3cc51dc0294b6e2de3ce9d1b3467e261f6e"
+      "bytes": 7068,
+      "sha256": "66411c1657738be5cef44cbb5bbec44d7c6517a39a5eb11b46b717d5a2b02043"
     },
     {
       "path": "recipe/movie.py",
@@ -118,14 +265,29 @@
       "sha256": "a69ffe4748bdfba5a9e5fac1a676721e8710465e54f1dec8bf122e589841a264"
     },
     {
+      "path": "recipe/orbit.py",
+      "bytes": 3491,
+      "sha256": "22a9d77b9f2966a052b6d40806a53a868de716605e6b22f497a15416d34a809c"
+    },
+    {
+      "path": "recipe/reference.py",
+      "bytes": 1773,
+      "sha256": "f1728d2c1d44f019562c80cc06a3fec3444e80aabd7ac054f98507bf80d6b2b4"
+    },
+    {
       "path": "recipe/shapes.py",
-      "bytes": 6906,
-      "sha256": "47d5a9007da8add8ed88fa1faf1d26b33771d455784ca3b4c88c180f3d75dccb"
+      "bytes": 7489,
+      "sha256": "337cd0a255adac0ccde3850a3b6177e1a332628cc249d81e4cdd323e4b5bea60"
+    },
+    {
+      "path": "recipe/sheets.py",
+      "bytes": 2550,
+      "sha256": "a8984df39c0cf58b437da3e131d96175751225816fda61695de50089bfe33900"
     },
     {
       "path": "recipe/theatre.py",
-      "bytes": 4205,
-      "sha256": "a4ecfd76648e73d6986bbfe85058979002851fa4e78339d001b98f06d57f6103"
+      "bytes": 7375,
+      "sha256": "64cf23477ddcef799579afc7141d764fbcc47766e17747392ec1d8c96ea47faa"
     },
     {
       "path": "recipe/verify.py",
@@ -134,8 +296,8 @@
     },
     {
       "path": "validation.json",
-      "bytes": 14376,
-      "sha256": "66a14608eea01e6b56afa5d53a98324d62ba9d8591a1be685f3a88a06dcc38a5"
+      "bytes": 16211,
+      "sha256": "7643a4c2427d4b6260c7c78f5a4ae9e9cfe465ace1163f552e9fb46e2fb7d9de"
     }
   ]
 }

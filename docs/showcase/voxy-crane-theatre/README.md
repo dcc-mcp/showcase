@@ -6,15 +6,17 @@ The three Voxy pets and their paper crane perform a two-second loop. Godot loade
 
 [Loop](loop.mp4) · [Project](native/project.godot) · [Scene](native/main.tscn) · [Playback](native/theatre.gd) · [Test](native/test.gd) · [方糖](native/cast/classic.glb) · [折角团](native/cast/fold.glb) · [小C](native/cast/chick.glb) · [Crane](native/cast/crane.glb) · [Stage](native/cast/theatre.glb) · [Build](recipe/build.py) · [Shapes](recipe/shapes.py) · [Cast](recipe/cast.py) · [Set](recipe/theatre.py) · [Encode](recipe/movie.py) · [Verify](recipe/verify.py) · [Evidence](validation.json) · [Inventory](manifest.json)
 
+[360° inspection and angle notes](qa/README.md) · [Stage orbit](qa/after/stage.mp4) · [Cast turntable](qa/after/cast.mp4) · [Original hero](qa/before/hero.jpg) · [Original loop](qa/before/loop.mp4)
+
 ## What moves
 
 | Asset | Triangles | Motion and props |
 | --- | ---: | --- |
-| 方糖 · 小L · voxy.l | 12,176 | A cyan and cobalt cube floats over the keyboard. The crown turns and the paws tap by the debug link. |
-| 折角团 · 小X · voxy.x | 12,064 | The cream pet sways by a spiral sketchbook and pencil. The folded tab pivots at `tab.L`. |
-| 小C · voxy.c | 16,788 | A yellow duck nods over the review keycap. Its wings, head and right earpiece move separately. |
-| Paper crane | 6,372 | Two independent wings beat above the cast. |
-| Theatre | 257,688 | A fixed proscenium with layered flats, scalloped curtains, bulbs and desk props. |
+| 方糖 · 小L · voxy.l | 19,448 | A cyan and cobalt cube floats over the keyboard. The crown turns and the paws tap by the debug link. |
+| 折角团 · 小X · voxy.x | 15,288 | The cream pet sways by a spiral sketchbook and pencil. The folded tab pivots at `tab.L`. |
+| 小C · voxy.c | 18,820 | A yellow duck nods over the review keycap. Its wings, head and right earpiece move separately. |
+| Paper crane | 6,112 | Two independent wings beat above the cast. |
+| Theatre | 258,672 | A fixed proscenium with layered flats, scalloped curtains, desk props and a crane relief on the reverse. |
 
 Each performer is one mesh with rigidly weighted pieces on a single armature. The assets face Blender −Y. They start at their own origins, with placement in [theatre.gd](native/theatre.gd). To reuse one, instance its GLB, select the embedded `Animation` clip and enable linear looping. The crane pivot is at its breast. The other origins are at podium height.
 
@@ -42,7 +44,7 @@ The production command uses an already installed `dcc-mcp-blender` package. Its 
 
 ## Unreal Interchange handoff · untested
 
-Use the [Epic Interchange import reference](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?lang=en-US) for your engine version. Import each performer separately with skeletal meshes and animation tracks enabled. Leave the skeleton unset on first import to create a distinct skeleton per asset. Keep the supplied bind pose. Import `theatre.glb` as static geometry. Check the animation sequence duration, joint names, material slots and orientation against [validation.json](validation.json) before assembling the shot. Compare metre dimensions converted to centimetres, including the stage width of 1,500 cm. Recreate lights and camera in-engine. No Unreal project, retargeting or engine-specific shader is supplied.
+Use the [Epic Interchange import reference](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?lang=en-US) for your engine version. Import each performer separately with skeletal meshes and animation tracks enabled. Leave the skeleton unset on first import to create a distinct skeleton per asset. Keep the supplied bind pose. Import `theatre.glb` as static geometry. Check the animation sequence duration, joint names, material slots and orientation against [validation.json](validation.json) before assembling the shot. Compare metre dimensions converted to centimetres, including the stage width of 1,060.4 cm. Recreate lights and camera in-engine. No Unreal project, retargeting or engine-specific shader is supplied.
 
 ## Sources and boundaries
 

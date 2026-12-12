@@ -8,16 +8,78 @@ def star(f, x, y, z, r, color):
                 r*sin(i*pi/4)*(.31 if i%2 else 1)) for i in range(8)], .026, 0)
 
 
+def deck(f, z, radius, depth, key):
+    # A rounded apron with a straight rear rail. The back wall sits on the deck.
+    size = radius + 1.13
+    outline = [(-size, -3.18), (-size, -1.34)]
+    outline += [(size*sin(a), (radius-.64)*cos(a)-1.34)
+                for a in ((i-40)*pi/80 for i in range(1, 81))]
+    outline.append((size, -3.18))
+    f.cutout(key, (0, 0, z), outline, depth, .018, (pi/2, 0, 0))
+
+
+def casing(f):
+    # Keep the backing permanently in the model. Finish it as a music box.
+    f.box("midnight", (0, 2.725, 2.14), (10.17, .402, 4.5), .132)
+    for z, depth, key in [(4.217, .18, "lagoon"), (4.33, .083, "amber"),
+                          (4.477, .226, "ink")]:
+        f.box(key, (0, 1.95, z), (10.47, 2.31, depth), .035)
+    for side in (-1, 1):
+        f.box("lagoon", (side*4.918, 2.03, 2.09), (.438, 1.88, 4.24), .098)
+        for y in (1.42, 2.63):
+            f.box("amber", (side*5.135, y, 2.09), (.038, .052, 4.118), .014)
+        for z in (.334, 3.876):
+            f.box("honey", (side*4.919, 2.014, z), (.5, 1.975, .138), .046)
+        for z in (1.35, 2.1, 2.85):
+            f.box("gold", (side*5.141, 2.02, z), (.047, .223, .223), .019,
+                  (pi/4, 0, 0))
+        for i in range(13):
+            f.ball("glow", (side*(.18+i*.372), .784, 4.463), (.045,)*3, n=12)
+
+    # Recessed back panel, embossed crane medallion, and constellation rails.
+    for y, w, h, key in [(2.931, 9.581, 3.901, "amber"), (2.958, 9.472, 3.797, "ink"),
+                          (2.983, 9.331, 3.661, "sky")]:
+        f.box(key, (0, y, 2.09), (w, .046, h), .022)
+    for side in (-1, 1):
+        for i in range(5):
+            x = side*(2.111+.519*i)
+            star(f, x, 3.032, 2.09, [.102, .151, .266, .151, .102][i],
+                 "gold" if i%2 == 0 else "mint")
+        for s in (-1, 1):
+            f.line("amber", [(1.98*side, 3.021, 2.09+s*.566),
+                             (3.727*side, 3.021, 2.09+s*.566),
+                             (4.23*side, 3.021, 2.09+s*1.039)], .022)
+            star(f, side*4.23, 3.035, 2.09+s*1.039, .109, "glow")
+            f.line("tab", [(side*2.29, 3.022, 2.09+s*.753),
+                           (side*3.407, 3.022, 2.09+s*.753)], .014)
+    for y, r, key in [(3.027, 1.745, "honey"), (3.065, 1.675, "lagoon"),
+                       (3.105, 1.479, "gold"), (3.138, 1.443, "midnight")]:
+        f.disc(key, (0, y, 2.09), r, .052, .012, (pi/2, 0, 0), n=72)
+    for i in range(36):
+        a = i*pi/18
+        f.ball("glow", (1.571*sin(a), 3.101, 2.09+1.571*cos(a)), (.026,)*3, n=12)
+    for key, y, polygon in [
+        ("ivory", 3.185, [(-.43, -.12), (.44, -.27), (1.203, .402), (.229, .112),
+                           (-.395, .023), (-.73, .744), (-1.216, .336), (-.776, .424)]),
+        ("amber", 3.222, [(-1.216, .336), (-.73, .744), (-.776, .424)]),
+        ("coral", 3.241, [(-.377, .013), (.39, -.19), (.477, 1.104)]),
+        ("tab", 3.275, [(-.432, -.11), (.392, -.186), (-.39, -.958)]),
+        ("paper", 3.318, [(-.445, -.126), (.399, -.187), (.017, .212)])]:
+        f.cutout(key, (0, y, 2.025), polygon, .039, .005)
+    f.disc("amber", (0, 3.352, 2), .092, .044, .009, (pi/2, 0, 0))
+
+
 def theatre():
     f = Form()
-    f.box("midnight", (0, 2.64, 1.4), (15, .18, 9))
+    casing(f)
     # Circular scenery flats and gilt rails.
     for i, (radius, color) in enumerate([(3.54, "honey"), (3.45, "lagoon"), (3.24, "amber"),
                                           (3.205, "ink"), (2.99, "sky")]):
-        f.disc(color, (0, 2.45-.07*i, .09), radius, .077, .018, (pi/2, 0, 0), n=128)
+        arch = [(radius*cos(k*pi/64), radius*sin(k*pi/64)) for k in range(65)]
+        f.cutout(color, (0, 2.491-.07*i, .005), arch, .079, .012)
     for i in range(1, 32):
         t = i*pi/32
-        f.ball("glow", (3.35*cos(t), 2.301, .09+3.35*sin(t)), (.037,)*3, n=12)
+        f.ball("glow", (3.35*cos(t), 2.371, .005+3.35*sin(t)), (.037,)*3, n=12)
     for s in (-1, 1):
         for i, (x, z, r) in enumerate([(.72, 2.28, .09), (1.47, 1.94, .12),
                 (1.82, 2.21, .047), (1.02, 2.719, .05), (2.51, 1.239, .126),
@@ -29,7 +91,7 @@ def theatre():
         # A gathered curtain with a double gold tieback.
         for j in range(7):
             path = [(s*(3.31+.244*j-.124*(z-1.43)**2), 1.21-.094*(j%2), z)
-                    for z in (i*.25-.5 for i in range(20))]
+                    for z in (i*.22 for i in range(20))]
             f.line(["velvet", "rose", "velvet", "shade"][j%4], path, .199, False, 16)
         for z in (1.23, 1.315):
             f.line("amber", [(3.136*s, 1.25, z), (3.177*s, .995, z), (3.52*s, .902, z-.08),
@@ -39,10 +101,10 @@ def theatre():
     for z, r, h, key in [(-.52, 4.115, .41, "ink"), (-.327, 4.16, .065, "amber"),
                           (-.204, 4.128, .195, "lagoon"), (-.11, 4.172, .055, "gold"),
                           (-.051, 4.138, .1, "paper")]:
-        f.disc(key, (0, 1.98, z), r, h, .019, n=128)
-    for i in range(-12, 13):
-        a = .067*i
-        f.ball("glow", (4.131*sin(a), 1.98-4.131*cos(a), -.21), (.041,)*3, n=12)
+        deck(f, z, r, h, key)
+    for i in range(-24, 25):
+        a = .063*i
+        f.ball("glow", (5.259*sin(a), 1.34-3.489*cos(a), -.21), (.041,)*3, n=12)
     for x, y, r, color in [(-1.939, .015, 1, "signal"), (0, -.426, .892, "gold"),
                              (1.939, .015, 1, "tab")]:
         f.disc(color, (x, y, .034), r, .073, .023, n=80)

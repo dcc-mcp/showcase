@@ -111,6 +111,19 @@ class Form:
             bm.faces.new((a[i-1], a[i], b[i], b[i-1]))
         self.add(bm, key, pos, rot, bevel, bool(bevel))
 
+    def facet(self, key, a, b, c, thickness=.012):
+        """A folded paper panel with finite thickness and flat, closed edges."""
+        a, b, c = map(Vector, (a, b, c))
+        offset = (b-a).cross(c-a).normalized() * (thickness/2)
+        bm = bmesh.new()
+        front = [bm.verts.new(p+offset) for p in (a, b, c)]
+        back = [bm.verts.new(p-offset) for p in (a, b, c)]
+        bm.faces.new(front)
+        bm.faces.new(back)
+        for i in range(3):
+            bm.faces.new((front[i-1], front[i], back[i], back[i-1]))
+        self.add(bm, key, (0, 0, 0), smooth=False)
+
     def line(self, key, path, radius, caps=True, sides=10):
         pts = list(map(Vector, path))
         bm = bmesh.new()

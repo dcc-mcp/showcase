@@ -148,47 +148,48 @@
   "blender": {
     "meshes": {
       "classic": {
-        "vertices": 6144,
-        "faces": 6388,
+        "vertices": 9848,
+        "faces": 9964,
         "materials": [
           "cobalt",
           "signal",
+          "coral",
+          "amber",
           "ivory",
           "plum",
           "blush",
           "milk",
-          "gold",
-          "amber"
+          "gold"
         ],
         "dims_m": [
           1.72282,
-          1.27762,
+          1.2997,
           1.7694
         ]
       },
       "fold": {
-        "vertices": 6082,
-        "faces": 6472,
+        "vertices": 7694,
+        "faces": 8088,
         "materials": [
           "milk",
           "ivory",
           "plum",
           "blush",
           "coral",
-          "cobalt",
-          "tabBack",
           "tab",
+          "tabBack",
+          "cobalt",
           "amber"
         ],
         "dims_m": [
-          1.78122,
+          1.78156,
           1.38517,
-          1.58414
+          1.59198
         ]
       },
       "chick": {
-        "vertices": 8482,
-        "faces": 9126,
+        "vertices": 9508,
+        "faces": 10208,
         "materials": [
           "butter",
           "gold",
@@ -203,57 +204,60 @@
         ],
         "dims_m": [
           1.61434,
-          1.41869,
+          1.42408,
           1.78787
         ]
       },
       "crane": {
-        "vertices": 3198,
-        "faces": 3204,
+        "vertices": 3090,
+        "faces": 3082,
         "materials": [
           "paper",
           "amber",
+          "ivory",
           "milk",
           "honey",
           "tab",
-          "coral"
+          "sea",
+          "coral",
+          "rose"
         ],
         "dims_m": [
-          1.3708,
-          0.98873,
-          1.28157
+          1.37452,
+          1.1215,
+          1.13707
         ]
       },
       "theatre": {
-        "vertices": 129244,
-        "faces": 130142,
+        "vertices": 130048,
+        "faces": 131794,
         "materials": [
           "midnight",
-          "honey",
           "lagoon",
           "amber",
           "ink",
-          "sky",
+          "honey",
+          "gold",
           "glow",
+          "sky",
           "mint",
+          "tab",
+          "ivory",
+          "coral",
+          "paper",
           "sea",
           "velvet",
           "rose",
           "shade",
-          "gold",
-          "paper",
           "signal",
           "milk",
-          "tab",
-          "coral",
-          "ivory",
           "tabBack",
           "blush"
         ],
         "dims_m": [
-          15.0,
-          8.34353,
-          9.34956
+          10.604,
+          5.56576,
+          5.315
         ]
       }
     },
@@ -274,7 +278,7 @@
       "bounds_m": [
         1.49289011955261,
         1.78383219242096,
-        1.43609261512756
+        1.44143390655518
       ],
       "clip": "Animation",
       "joints": [
@@ -286,13 +290,13 @@
       ],
       "materials": 10,
       "seconds": 2.0,
-      "triangles": 16788
+      "triangles": 18820
     },
     "classic": {
       "bounds_m": [
         1.73599982261658,
         1.7189998626709,
-        1.19799995422363
+        1.20579552650452
       ],
       "clip": "Animation",
       "joints": [
@@ -301,15 +305,15 @@
         "paw.R",
         "paw.L"
       ],
-      "materials": 8,
+      "materials": 9,
       "seconds": 2.0,
-      "triangles": 12176
+      "triangles": 19448
     },
     "crane": {
       "bounds_m": [
-        1.41376948356628,
-        1.13291370868683,
-        1.39153242111206
+        1.37163329124451,
+        0.912102937698364,
+        1.60279858112335
       ],
       "clip": "Animation",
       "joints": [
@@ -317,14 +321,14 @@
         "wing.R",
         "wing.L"
       ],
-      "materials": 6,
+      "materials": 9,
       "seconds": 2.0,
-      "triangles": 6372
+      "triangles": 6112
     },
     "fold": {
       "bounds_m": [
         1.78399991989136,
-        1.58120179176331,
+        1.58891844749451,
         1.36223983764648
       ],
       "clip": "Animation",
@@ -336,27 +340,27 @@
       ],
       "materials": 9,
       "seconds": 2.0,
-      "triangles": 12064
+      "triangles": 15288
     },
     "theatre": {
       "bounds_m": [
-        15.0,
-        9.34955787658691,
-        8.34353351593018
+        10.6040000915527,
+        5.31500005722046,
+        5.56576442718506
       ],
       "materials": 21,
-      "triangles": 257688
+      "triangles": 258672
     }
   },
   "glb": {
     "chick": {
       "nodes": 7,
       "materials": 10,
-      "triangles": 16788,
+      "triangles": 18820,
       "bounds_m": [
         1.4928901195526123,
         1.7838322184979916,
-        1.4360926747322083
+        1.4414339661598206
       ],
       "joints": [
         "body",
@@ -370,12 +374,12 @@
     },
     "classic": {
       "nodes": 6,
-      "materials": 8,
-      "triangles": 12176,
+      "materials": 9,
+      "triangles": 19448,
       "bounds_m": [
         1.735999882221222,
         1.7189999222755432,
-        1.1980000138282776
+        1.2057955861091614
       ],
       "joints": [
         "body",
@@ -388,12 +392,12 @@
     },
     "crane": {
       "nodes": 5,
-      "materials": 6,
-      "triangles": 6372,
+      "materials": 9,
+      "triangles": 6112,
       "bounds_m": [
-        1.4137694239616394,
-        1.1329136788845062,
-        1.3915324211120605
+        1.3716334104537964,
+        0.9121029675006866,
+        1.602798581123352
       ],
       "joints": [
         "body",
@@ -406,10 +410,10 @@
     "fold": {
       "nodes": 6,
       "materials": 9,
-      "triangles": 12064,
+      "triangles": 15288,
       "bounds_m": [
         1.7839999198913574,
-        1.5812017917633057,
+        1.5889184474945068,
         1.3622397780418396
       ],
       "joints": [
@@ -424,11 +428,11 @@
     "theatre": {
       "nodes": 1,
       "materials": 21,
-      "triangles": 257688,
+      "triangles": 258672,
       "bounds_m": [
-        15.0,
-        9.349558353424072,
-        8.343533515930176
+        10.604000091552734,
+        5.315000236034393,
+        5.565764427185059
       ]
     }
   },
@@ -536,26 +540,6 @@
       "observed": "Frames 0 to 48 at 24 fps. All 16 local joint poses changed by 0.375 s and returned at 2 s."
     },
     {
-      "name": "Independent factory-startup native rebuild",
-      "result": "pass",
-      "observed": {
-        "mesh_inventory_match": true,
-        "glb_measurement_match": true,
-        "jpeg_byte_match": false,
-        "rgb_mean_absolute_error_8bit": 0.23708080150462962
-      }
-    },
-    {
-      "name": "Hero visual review",
-      "result": "pass",
-      "observed": "Inspected full Cycles still. Rebuilt the stepped corners on the cyan shell and moved the crane below the upper crop."
-    },
-    {
-      "name": "Video decode and samples",
-      "result": "pass",
-      "observed": "Decoded 24 silent frames. Reviewed frames 0, 12 and 23 for wing clearance, face visibility and silhouette changes."
-    },
-    {
       "name": "Live MCP transport",
       "result": "not_run",
       "observed": "dccmcp list returned zero instances. The local package entry points ran inside background Blender."
@@ -574,6 +558,30 @@
       "name": "Publication and browser review",
       "result": "not_run",
       "observed": "Held for owner review. No site entry or external upload."
+    },
+    {
+      "name": "Hero re-render",
+      "result": "pass",
+      "observed": "Reopened the revised master and reviewed the full still. Previous composition and original hero preserved in qa/before."
+    },
+    {
+      "name": "Performance loop",
+      "result": "pass",
+      "observed": "Decoded 24 frames. Inspected start, midpoint and final sample. Silent by design."
+    },
+    {
+      "name": "Orbit and cast coverage",
+      "result": "pass",
+      "observed": "Four 72-frame H.264 movies. Twelve distinct decoded samples per movie, with six samples per sheet. All eight pages inspected. See qa/README.md for angle-level findings."
+    },
+    {
+      "name": "Independent factory-startup rebuild",
+      "result": "pass",
+      "observed": {
+        "native_inventory_match": true,
+        "glb_measurements_match": true,
+        "hero_psnr_db": 55.570946
+      }
     }
   ],
   "not_claimed": [
@@ -582,6 +590,73 @@
     "Live gateway or adapter server operation",
     "Unreal verification",
     "UV, intersection or collision certification",
-    "Independent review"
+    "Independent review",
+    "Reverse-side design approval",
+    "Visibility through the solid backing",
+    "GPU viewport review or per-frame collision audit"
+  ],
+  "turntables": {
+    "revisions": [
+      "before",
+      "after"
+    ],
+    "baseline": "904aeb7",
+    "date": "2026-12-12",
+    "renderer": "Cycles CPU",
+    "samples": 3,
+    "max_bounces": 2,
+    "seed": 12,
+    "camera": "Orthographic. The stage camera moves around the complete static set. The cast rigs rotate in rest pose in a separate scene.",
+    "stage_elevation_deg": 14,
+    "cast_elevation_deg": 8,
+    "orbit_radius_m": 24,
+    "movie_frames": 72,
+    "fps": 12,
+    "seconds": 6,
+    "step_deg": 5,
+    "width": 1280,
+    "height": 720,
+    "sampled_frames": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66
+    ],
+    "sampled_angles_deg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "sheet_grid": [
+      2,
+      3
+    ],
+    "source": "Decoded final H.264 via FFmpeg select, scale and tile",
+    "report": "qa/README.md",
+    "comparison": "The three supplied F01–F03 STL profiles rendered from the same 12 azimuths plus the supplied hero, duck and cover artwork. No STL geometry shipped."
+  },
+  "revision_notes": [
+    {
+      "version": "360",
+      "date": "2026-12-12",
+      "change": "Rebuilt the apron and rear case, added folded paper facets, hem, ribbon loop, headset band and duck feathers. Re-exported and tested all five GLBs."
+    }
   ]
 }
