@@ -271,7 +271,28 @@
       "render_scene"
     ],
     "reopen": true,
-    "blender": "5.1.1"
+    "blender": "5.1.1",
+    "supplemental_counts": {
+      "date": "2026-12-12",
+      "scope": "Read-only inspection of the retained revised theatre.blend in Blender 5.1.1, factory startup with auto-execution disabled. Counts cover the active scene and file-wide image data blocks after reopening.",
+      "master_sha256": "a7bbeacc67d42710353fe78baebe069f1a0cfba4aad256517977c228c17bae04",
+      "objects": 14,
+      "objects_by_type": {
+        "MESH": 5,
+        "ARMATURE": 4,
+        "LIGHT": 4,
+        "CAMERA": 1
+      },
+      "vertices": 160188,
+      "faces": 163136,
+      "images": 2,
+      "viewer_images": [
+        "Render Result",
+        "Viewer Node"
+      ],
+      "other_images": 0,
+      "materials_with_image_texture_nodes": 0
+    }
   },
   "godot": {
     "chick": {
@@ -370,7 +391,9 @@
         "wing.L"
       ],
       "clip": "Animation",
-      "seconds": 2
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
     },
     "classic": {
       "nodes": 6,
@@ -388,7 +411,9 @@
         "paw.L"
       ],
       "clip": "Animation",
-      "seconds": 2
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
     },
     "crane": {
       "nodes": 5,
@@ -405,7 +430,9 @@
         "wing.L"
       ],
       "clip": "Animation",
-      "seconds": 2
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
     },
     "fold": {
       "nodes": 6,
@@ -423,7 +450,9 @@
         "paw.L"
       ],
       "clip": "Animation",
-      "seconds": 2
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
     },
     "theatre": {
       "nodes": 1,
@@ -433,7 +462,9 @@
         10.604000091552734,
         5.315000236034393,
         5.565764427185059
-      ]
+      ],
+      "mesh_objects": 1,
+      "images": 0
     }
   },
   "movie": {
@@ -582,6 +613,26 @@
         "glb_measurements_match": true,
         "hero_psnr_db": 55.570946
       }
+    },
+    {
+      "name": "Supplemental object and image inventory",
+      "result": "pass",
+      "observed": "Read the retained Blender master and the JSON chunks of all five unchanged GLBs. Blender reported 14 scene objects and two viewer images. The exports contain 25 nodes including five nodes with a mesh, and zero glTF images. Joint and rig nodes count toward nodes only."
+    },
+    {
+      "name": "Bilingual case pages",
+      "result": "not_run",
+      "observed": "The case is held for review in unlisted-cases.json. No English or Chinese case page was generated for inspection."
+    },
+    {
+      "name": "Supplemental privacy scan",
+      "result": "pass",
+      "observed": "Ran validate_collection.sensitive_issues on the case text files and manifest. The case verifier also scanned the inventoried bytes for local Windows path prefixes. No matches. This automated check does not certify pixel content or rights clearance."
+    },
+    {
+      "name": "Visual continuity at loop boundary",
+      "result": "not_run",
+      "observed": "The Godot test sampled local joint transforms at 0, 0.375 and 2 seconds. Still-frame review did not include continuous playback across the boundary."
     }
   ],
   "not_claimed": [
@@ -657,6 +708,16 @@
       "version": "360",
       "date": "2026-12-12",
       "change": "Rebuilt the apron and rear case, added folded paper facets, hem, ribbon loop, headset band and duck feathers. Re-exported and tested all five GLBs."
+    },
+    {
+      "version": "360-review",
+      "date": "2026-12-12",
+      "change": "Supplemental read-only counts, privacy scan, artifact links and check scopes for the existing 360° revision. No media or GLB changes."
     }
-  ]
+  ],
+  "supplemental_glb_totals": {
+    "nodes": 25,
+    "mesh_objects": 5,
+    "images": 0
+  }
 }

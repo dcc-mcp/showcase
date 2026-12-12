@@ -21,6 +21,8 @@ def glb(path):
     acc = doc["accessors"]
     coords = [acc[p["attributes"]["POSITION"]] for p in parts]
     result = dict(nodes=len(doc["nodes"]), materials=len(doc["materials"]),
+                  mesh_objects=sum("mesh" in node for node in doc["nodes"]),
+                  images=len(doc.get("images", [])),
                   triangles=sum(acc[p["indices"]]["count"]//3 for p in parts),
                   bounds_m=[max(c["max"][i] for c in coords)-min(c["min"][i] for c in coords)
                             for i in range(3)])
@@ -56,6 +58,27 @@ def compare(runtime):
     return files
 
 
+def check_artifact_row(inventory):
+    readme = (ROOT / "README.md").read_text(encoding="utf8")
+    row = next(line for line in readme.splitlines() if "](manifest.json)" in line)
+    links = set(re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", row))
+    artifacts = {entry["path"] for entry in inventory["files"]}
+    artifacts.difference_update({"README.md", ".gitattributes", ".gitignore"})
+    assert links == artifacts | {"manifest.json"}, links ^ (artifacts | {"manifest.json"})
+
+
+def check_counts(data):
+    meshes = data["blender"]["meshes"]
+    counts = data["blender"]["supplemental_counts"]
+    assert counts["objects"] == sum(counts["objects_by_type"].values())
+    assert counts["objects_by_type"]["MESH"] == len(meshes)
+    for field in ("vertices", "faces"):
+        assert counts[field] == sum(mesh[field] for mesh in meshes.values())
+    assert counts["images"] == len(counts["viewer_images"]) + counts["other_images"]
+    for field, total in data["supplemental_glb_totals"].items():
+        assert total == sum(asset[field] for asset in data["glb"].values()), field
+
+
 def verify():
     data = json.loads((ROOT / "validation.json").read_text(encoding="utf8"))
     if len(sys.argv) > 1:
@@ -63,6 +86,8 @@ def verify():
         compare(json.loads(next(line[8:] for line in log.splitlines() if line.startswith("VOXY_OK "))))
     assert compare(data["godot"]) == data["glb"]
     inventory = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
+    check_counts(data)
+    check_artifact_row(inventory)
     for entry in inventory["files"]:
         payload = (ROOT / entry["path"]).read_bytes()
         assert hashlib.sha256(payload).hexdigest() == entry["sha256"], entry["path"]

@@ -4,9 +4,7 @@
 
 The three Voxy pets and their paper crane perform a two-second loop. Godot loaded five independent GLBs, including a static stage. All 16 joints changed pose and returned to their starting transforms. The still and silent movie are Blender Cycles renders. Godot verification ran headlessly.
 
-[Loop](loop.mp4) · [Project](native/project.godot) · [Scene](native/main.tscn) · [Playback](native/theatre.gd) · [Test](native/test.gd) · [方糖](native/cast/classic.glb) · [折角团](native/cast/fold.glb) · [小C](native/cast/chick.glb) · [Crane](native/cast/crane.glb) · [Stage](native/cast/theatre.glb) · [Build](recipe/build.py) · [Shapes](recipe/shapes.py) · [Cast](recipe/cast.py) · [Set](recipe/theatre.py) · [Encode](recipe/movie.py) · [Verify](recipe/verify.py) · [Evidence](validation.json) · [Inventory](manifest.json)
-
-[360° inspection and angle notes](qa/README.md) · [Stage orbit](qa/after/stage.mp4) · [Cast turntable](qa/after/cast.mp4) · [Original hero](qa/before/hero.jpg) · [Original loop](qa/before/loop.mp4)
+[Hero](hero.jpg) · [Loop](loop.mp4) · [Project](native/project.godot) · [Scene](native/main.tscn) · [Playback](native/theatre.gd) · [Test](native/test.gd) · [方糖](native/cast/classic.glb) · [折角团](native/cast/fold.glb) · [小C](native/cast/chick.glb) · [Crane](native/cast/crane.glb) · [Stage](native/cast/theatre.glb) · [Build](recipe/build.py) · [Shapes](recipe/shapes.py) · [Cast](recipe/cast.py) · [Set](recipe/theatre.py) · [Encode](recipe/movie.py) · [Verify](recipe/verify.py) · [Evidence](validation.json) · [Inventory](manifest.json) · [360° inspection and angle notes](qa/README.md) · [Stage orbit](qa/after/stage.mp4) · [Cast turntable](qa/after/cast.mp4) · [Original hero](qa/before/hero.jpg) · [Original loop](qa/before/loop.mp4) · [Orbit script](recipe/orbit.py) · [Sheet script](recipe/sheets.py) · [Print comparison](recipe/reference.py) · [Revised stage 0–150°](qa/after/stage-1.jpg) · [Revised stage 180–330°](qa/after/stage-2.jpg) · [Revised cast 0–150°](qa/after/cast-1.jpg) · [Revised cast 180–330°](qa/after/cast-2.jpg) · [Original stage movie](qa/before/stage.mp4) · [Original stage 0–150°](qa/before/stage-1.jpg) · [Original stage 180–330°](qa/before/stage-2.jpg) · [Original cast movie](qa/before/cast.mp4) · [Original cast 0–150°](qa/before/cast-1.jpg) · [Original cast 180–330°](qa/before/cast-2.jpg) · [Original evidence](qa/before/validation.json) · [Original inventory](qa/before/manifest.json)
 
 ## What moves
 
@@ -22,7 +20,7 @@ Each performer is one mesh with rigidly weighted pieces on a single armature. Th
 
 ## Reproduce locally
 
-From this directory, run the supplied GLBs directly. Only Godot is required for playback. The test exits with an error on missing materials, skin, joints, motion or a visible pose seam. Look for `VOXY_OK` in the output.
+From this directory, run the supplied GLBs directly. Only Godot is required for playback. The headless test checks materials, skins and joint names. For each joint, it checks that the local transform at 0.375 s differs from its starting pose and that the transform at 2 s matches the start within Godot’s approximate equality tolerance. Visual continuity across the loop boundary remains unverified. Look for `VOXY_OK` in the output.
 
 ```sh
 godot --headless --path native --script res://test.gd

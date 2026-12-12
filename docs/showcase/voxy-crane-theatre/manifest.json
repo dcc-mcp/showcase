@@ -246,8 +246,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5732,
-      "sha256": "742874f215efa5afd2301c0b30b98ccd5d10e9fc0e50d0ac08649e923cf62577"
+      "bytes": 6691,
+      "sha256": "fc71340acf6eddf50d5066e6b677653e4510555fe44ab320ebda21f4b5b36fa8"
     },
     {
       "path": "recipe/build.py",
@@ -291,13 +291,13 @@
     },
     {
       "path": "recipe/verify.py",
-      "bytes": 3342,
-      "sha256": "f5acfb41b6494af17c13d01b30f05f0547a7d879d44bb7aef84b0532880153aa"
+      "bytes": 4608,
+      "sha256": "298bca035683e2294f434446e99fc37349e7e125eac10b87de734bd5b7a700ef"
     },
     {
       "path": "validation.json",
-      "bytes": 16211,
-      "sha256": "7643a4c2427d4b6260c7c78f5a4ae9e9cfe465ace1163f552e9fb46e2fb7d9de"
+      "bytes": 18686,
+      "sha256": "24c241c5b2573752dce2901d61dab2f33cc6375ab5ba15bf8445ba3efcc776d5"
     }
   ]
 }
