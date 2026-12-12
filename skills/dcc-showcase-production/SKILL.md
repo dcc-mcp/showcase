@@ -13,6 +13,50 @@ This is the showcase workflow; use the existing `dcc-mcp` Skill for live tool
 discovery and execution, and `dcc-mcp-skills-creator` only for a reusable tool
 package. Do not build another runtime, installer, or marketplace.
 
+## Product visuals and host evidence
+
+Use [Artwork 0.2.0-rc.1](https://github.com/dcc-mcp/artwork/tree/93d5f7b55ddb6877c1e3857d3e64252e6b17d667).
+Resolve the paths below from that revision’s repository root, even when the
+skill is installed separately. Verify the source bytes against the
+[bundled SHA-256 list](references/artwork.lock.json).
+
+Before designing or changing a DCC-MCP interface or visual, read `README.md`,
+`studio/system.json`, `studio/ui/README.md`, `studio/ui/tokens.css` and
+`studio/brand/README.md` in **dcc-mcp/artwork**. Reuse shared components and
+semantic tokens across desktop, mobile, web and embedded DCC panels. Adapt the
+layout to actual space, DPI and input method. Pin the source version and file
+SHA-256 values downstream.
+
+For an embedded panel, use the native controls and live theme first.
+Resolve `studio/ui/hosts/profiles.json` by `hosts[].id`, `aliasIds` or a
+verified `aliases` match. Use that host's `defaultTheme` and explicit
+light or dark defaults only for missing values. Match native color, hover,
+focus, selection, density and DPI. Respect `reserve` and `submitMode` in
+their keyboard scope. Restore `focus` on exit. Require a documented profile
+and native comparison before claiming support for another host.
+
+Use **DCC Buddy** for product names in UI, docs, service labels and package
+captions. Use `dcc-buddy`, `DCC_BUDDY` or `DccBuddy` for new product identifiers.
+Preserve existing CLI, IPC, package, repository, schema and environment names.
+Keep DCC-MCP for the protocol and organization. Pair the Studio companion mark
+with original workflow art and a plain host name. Omit vendor marks by default.
+Use Buddy Ink Display for covered short titles, system fonts for controls and
+body text, and semantic theme colors with visible labels.
+
+Keep ordinary conversation portraits human. Only show a pet during an
+explicit, active MCP or CUA dispatch. Retain real role attribution.
+
+For application UI use scoped project dcc-cua through the DCC-MCP
+`ui-control` route. Report `provider=dcc-cua runtime=<version> pid=<PID> hwnd=<HWND>`
+for the authorized target before the first observation or input. If the route
+or any binding is missing, stop UI work and report the gap. Never switch to a
+generic browser or desktop controller. Record real demonstrations with
+StageCut on the same target. Keep raw footage, timestamps and matching
+readback separate from illustrative overlays or replay.
+
+For every 3D asset and complete scene, follow the [movie-first orbit
+review](references/acceptance.md#model-and-scene-review) before refinement.
+
 ## Start with the right scope
 
 - Locate the showcase checkout and read `docs/showcase/CONTRACT.md`. Keep that
