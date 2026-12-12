@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "reference": "Voxy studio system, hero, c and cover artwork, F01 to F03 prints. See validation.json.",
+  "blender_application": "Blender",
+  "blender_version": "5.1.1",
+  "godot_application": "Godot Engine",
+  "godot_version": "Godot Engine 4.7.2.stable.official.ed1daf0bf",
+  "capture_provider": "host-native",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 55,
+      "sha256": "386505c0e80a8c99033c86953ccd6963acdde079426e5be489e82b4911db97ab"
+    },
+    {
+      "path": "hero.jpg",
+      "bytes": 107468,
+      "sha256": "84bd157cc6397811cc2147efa931ef13c54c65b4c02c9890d479abe21e554e0a",
+      "width": 1280,
+      "height": 720,
+      "bit_depth": 8
+    },
+    {
+      "path": "loop.mp4",
+      "bytes": 527861,
+      "sha256": "593ab67a4ce11ddd4a0ea179b2228242ee85130a591ad53acd73a6e017fe2540",
+      "width": 1280,
+      "height": 720,
+      "codec": "H.264",
+      "frames": 24,
+      "seconds": 2,
+      "fps": 12,
+      "audio": false
+    },
+    {
+      "path": "native/cast/chick.glb",
+      "bytes": 494548,
+      "sha256": "d4d2fc1636db5650077afb3a69b49faec77c5a52241c2f943e3357989acb7e73",
+      "container": "glTF 2.0 binary",
+      "nodes": 7,
+      "dependencies": []
+    },
+    {
+      "path": "native/cast/classic.glb",
+      "bytes": 351788,
+      "sha256": "f164f005ddea1960362da4a18d71b2e7cd4e9f3987acb8f297e2387ae55e2fda",
+      "container": "glTF 2.0 binary",
+      "nodes": 6,
+      "dependencies": []
+    },
+    {
+      "path": "native/cast/crane.glb",
+      "bytes": 191644,
+      "sha256": "1b30ecb33528d9e7119b87f2ef65788b174e7c731ed4eb257546fbd4218dbfc9",
+      "container": "glTF 2.0 binary",
+      "nodes": 5,
+      "dependencies": []
+    },
+    {
+      "path": "native/cast/fold.glb",
+      "bytes": 353908,
+      "sha256": "b9d632b142e06b9f56232f92eb645f454d1a3aee50678dd206ad0827b8cdb978",
+      "container": "glTF 2.0 binary",
+      "nodes": 6,
+      "dependencies": []
+    },
+    {
+      "path": "native/cast/theatre.glb",
+      "bytes": 4594648,
+      "sha256": "e0ad4a3830eaf185020eb6db1d1891ea22709d032557fd61c739f9cda510f382",
+      "container": "glTF 2.0 binary",
+      "nodes": 1,
+      "dependencies": []
+    },
+    {
+      "path": "native/main.tscn",
+      "bytes": 167,
+      "sha256": "f9b8d944c6904636924065d65cf7397596042ad56d8618af7cf37811a934dbe4"
+    },
+    {
+      "path": "native/project.godot",
+      "bytes": 435,
+      "sha256": "5196c37d3c88efb872fc3435fcad8f76d791891efc712898f9ae1b1dca07ad8d"
+    },
+    {
+      "path": "native/test.gd",
+      "bytes": 3167,
+      "sha256": "f0afa1babcc0d06ba60adae9c35675e229b391beab3ed08ff5d37894150eb209"
+    },
+    {
+      "path": "native/theatre.gd",
+      "bytes": 2641,
+      "sha256": "8c4e3f2140a4054a4443c897d29f9939db5c25987055a429aeb414f4ddeb018b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5502,
+      "sha256": "e8adf4b62bcfbde638574956bd3f6c4e0aa11e33442d44223c5f29fc68628501"
+    },
+    {
+      "path": "recipe/build.py",
+      "bytes": 6795,
+      "sha256": "5b4e7d862937d66ce16d23d5084e0ef8a6eba8fd1dca90e9095a90df3272511b"
+    },
+    {
+      "path": "recipe/cast.py",
+      "bytes": 5437,
+      "sha256": "76f514d39a152796e6d2802df9ffc3cc51dc0294b6e2de3ce9d1b3467e261f6e"
+    },
+    {
+      "path": "recipe/movie.py",
+      "bytes": 876,
+      "sha256": "a69ffe4748bdfba5a9e5fac1a676721e8710465e54f1dec8bf122e589841a264"
+    },
+    {
+      "path": "recipe/shapes.py",
+      "bytes": 6906,
+      "sha256": "47d5a9007da8add8ed88fa1faf1d26b33771d455784ca3b4c88c180f3d75dccb"
+    },
+    {
+      "path": "recipe/theatre.py",
+      "bytes": 4205,
+      "sha256": "a4ecfd76648e73d6986bbfe85058979002851fa4e78339d001b98f06d57f6103"
+    },
+    {
+      "path": "recipe/verify.py",
+      "bytes": 3342,
+      "sha256": "f5acfb41b6494af17c13d01b30f05f0547a7d879d44bb7aef84b0532880153aa"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 14376,
+      "sha256": "66a14608eea01e6b56afa5d53a98324d62ba9d8591a1be685f3a88a06dcc38a5"
+    }
+  ]
+}

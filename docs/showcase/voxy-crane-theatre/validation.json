@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "environment": {
+    "blender": "Blender 5.1.1 b70da489d7f4",
+    "godot": "Godot Engine 4.7.2.stable.official.ed1daf0bf",
+    "cli": "dccmcp 0.23.4",
+    "adapter": "dcc-mcp-blender 0.1.43",
+    "core": "dcc-mcp-core 0.22.5",
+    "server_package": "dcc-mcp-server 0.20.53 (installed metadata only)",
+    "godot_adapter": "Not used",
+    "exporter": "Blender glTF 2.0 5.1.19",
+    "ffmpeg": "FFmpeg 8.1.1",
+    "render": {
+      "engine": "Cycles CPU",
+      "seed": 12,
+      "view": "AgX - Medium High Contrast",
+      "exposure": -0.32,
+      "hero_samples": 12,
+      "movie_samples": 5,
+      "width": 1280,
+      "height": 720,
+      "jpeg_quality": 82
+    }
+  },
+  "model_attribution": [
+    {
+      "stage_id": "planning",
+      "stage": "Planning",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Staging and interchange"
+    },
+    {
+      "stage_id": "creation",
+      "stage": "Creation",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Procedural pets and set"
+    },
+    {
+      "stage_id": "code",
+      "stage": "Code",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Python and GDScript"
+    },
+    {
+      "stage_id": "reference",
+      "stage": "References",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Supplied artwork and print files, provenance of their original creation unavailable"
+    },
+    {
+      "stage_id": "post_production",
+      "stage": "Encoding",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Direct Cycles output and FFmpeg"
+    },
+    {
+      "stage_id": "review",
+      "stage": "Self-review",
+      "record_status": "unknown",
+      "model": "Unknown",
+      "reasoning_effort": "Unknown",
+      "basis": "No accepted model ID and effort record supplied for this stage.",
+      "scope": "Visual and technical checks in this session only"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "system.json",
+      "bytes": 6887,
+      "sha256": "4eabbf54ad9cc758b91e0524cc709a6cc261ec1eef07ad50be9ffad635d2aa5d"
+    },
+    {
+      "path": "art/sources/hero.png",
+      "bytes": 2006685,
+      "sha256": "3c1f5ac5e29ca459ba689288b00e9b949c30e302d0484d6ae77f26a3ca911830"
+    },
+    {
+      "path": "art/sources/c.png",
+      "bytes": 2404667,
+      "sha256": "bbee8b5f26a40d3354089b65fa8db1b61bc2a8e16af6b4a584718e59a88b3949"
+    },
+    {
+      "path": "art/sources/cover.png",
+      "bytes": 2750907,
+      "sha256": "b241080a82e4d08164f301c61145014ae51b43f62d497bdb5247f2f9f2d97217"
+    },
+    {
+      "path": "merch/print/F01-classic.stl",
+      "bytes": 557284,
+      "sha256": "f73fd86744b8d7c652853106f8ecb9bed76a354d9378e693b09951200408bd19",
+      "triangles": 11144,
+      "dimensions_stl_units": [
+        54.0,
+        44.28,
+        60.0
+      ]
+    },
+    {
+      "path": "merch/print/F02-fold.stl",
+      "bytes": 752384,
+      "sha256": "295d1ec030193217dfb1e43c6fa8a4cf60f43f31969c700b1b6c80cd344c6252",
+      "triangles": 15046,
+      "dimensions_stl_units": [
+        54.0,
+        44.28,
+        49.84399
+      ]
+    },
+    {
+      "path": "merch/print/F03-chick.stl",
+      "bytes": 967884,
+      "sha256": "40cc73cdadf97a90d56f2219ce4b8bc6c41056b693e17201652d12192b21802e",
+      "triangles": 19356,
+      "dimensions_stl_units": [
+        54.0,
+        44.28,
+        57.2
+      ]
+    }
+  ],
+  "reference_version": "0.2.0-rc.1",
+  "reuse": {
+    "contract": "dcc-mcp-production-reuse/v1",
+    "source": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/crates/dcc-mcp-gateway/src/gateway/native_resources/agent_workflows.md",
+    "guide_check": true,
+    "template": "kenney-3d-platformer 3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0 targets platformer movement. No platformer controls or art needed.",
+    "marketplace": "dccmcp marketplace search --query \"blender gltf\" --limit 3 returned dcc-asset-gltf-sample-assets 0.1.0. Test assets do not match the supplied designs.",
+    "provider": "Installed blender-extension-store 0.1.0 search_blender_extensions origami for 5.1.1 returned zero. No extensions installed.",
+    "selection": "Bundled glTF exporter with installed adapter entry points. All new solids, material assignments and keyframes. No third-party content acquired.",
+    "rights": "User-supplied designs for local production. No redistribution clearance inferred."
+  },
+  "blender": {
+    "meshes": {
+      "classic": {
+        "vertices": 9848,
+        "faces": 9964,
+        "materials": [
+          "cobalt",
+          "signal",
+          "coral",
+          "amber",
+          "ivory",
+          "plum",
+          "blush",
+          "milk",
+          "gold"
+        ],
+        "dims_m": [
+          1.72282,
+          1.2997,
+          1.7694
+        ]
+      },
+      "fold": {
+        "vertices": 7694,
+        "faces": 8088,
+        "materials": [
+          "milk",
+          "ivory",
+          "plum",
+          "blush",
+          "coral",
+          "tab",
+          "tabBack",
+          "cobalt",
+          "amber"
+        ],
+        "dims_m": [
+          1.78156,
+          1.38517,
+          1.59198
+        ]
+      },
+      "chick": {
+        "vertices": 9508,
+        "faces": 10208,
+        "materials": [
+          "butter",
+          "gold",
+          "bill",
+          "ivory",
+          "plum",
+          "blush",
+          "coral",
+          "ink",
+          "tabBack",
+          "tab"
+        ],
+        "dims_m": [
+          1.61434,
+          1.42408,
+          1.78787
+        ]
+      },
+      "crane": {
+        "vertices": 3090,
+        "faces": 3082,
+        "materials": [
+          "paper",
+          "amber",
+          "ivory",
+          "milk",
+          "honey",
+          "tab",
+          "sea",
+          "coral",
+          "rose"
+        ],
+        "dims_m": [
+          1.37452,
+          1.1215,
+          1.13707
+        ]
+      },
+      "theatre": {
+        "vertices": 130048,
+        "faces": 131794,
+        "materials": [
+          "midnight",
+          "lagoon",
+          "amber",
+          "ink",
+          "honey",
+          "gold",
+          "glow",
+          "sky",
+          "mint",
+          "tab",
+          "ivory",
+          "coral",
+          "paper",
+          "sea",
+          "velvet",
+          "rose",
+          "shade",
+          "signal",
+          "milk",
+          "tabBack",
+          "blush"
+        ],
+        "dims_m": [
+          10.604,
+          5.56576,
+          5.315
+        ]
+      }
+    },
+    "adapter_calls": [
+      "export_gltf",
+      "export_gltf",
+      "export_gltf",
+      "export_gltf",
+      "export_gltf",
+      "save_scene",
+      "render_scene"
+    ],
+    "reopen": true,
+    "blender": "5.1.1",
+    "supplemental_counts": {
+      "date": "2026-12-12",
+      "scope": "Read-only inspection of the retained revised theatre.blend in Blender 5.1.1, factory startup with auto-execution disabled. Counts cover the active scene and file-wide image data blocks after reopening.",
+      "master_sha256": "a7bbeacc67d42710353fe78baebe069f1a0cfba4aad256517977c228c17bae04",
+      "objects": 14,
+      "objects_by_type": {
+        "MESH": 5,
+        "ARMATURE": 4,
+        "LIGHT": 4,
+        "CAMERA": 1
+      },
+      "vertices": 160188,
+      "faces": 163136,
+      "images": 2,
+      "viewer_images": [
+        "Render Result",
+        "Viewer Node"
+      ],
+      "other_images": 0,
+      "materials_with_image_texture_nodes": 0
+    }
+  },
+  "godot": {
+    "chick": {
+      "bounds_m": [
+        1.49289011955261,
+        1.78383219242096,
+        1.44143390655518
+      ],
+      "clip": "Animation",
+      "joints": [
+        "body",
+        "head",
+        "headset.R",
+        "wing.R",
+        "wing.L"
+      ],
+      "materials": 10,
+      "seconds": 2.0,
+      "triangles": 18820
+    },
+    "classic": {
+      "bounds_m": [
+        1.73599982261658,
+        1.7189998626709,
+        1.20579552650452
+      ],
+      "clip": "Animation",
+      "joints": [
+        "body",
+        "crown",
+        "paw.R",
+        "paw.L"
+      ],
+      "materials": 9,
+      "seconds": 2.0,
+      "triangles": 19448
+    },
+    "crane": {
+      "bounds_m": [
+        1.37163329124451,
+        0.912102937698364,
+        1.60279858112335
+      ],
+      "clip": "Animation",
+      "joints": [
+        "body",
+        "wing.R",
+        "wing.L"
+      ],
+      "materials": 9,
+      "seconds": 2.0,
+      "triangles": 6112
+    },
+    "fold": {
+      "bounds_m": [
+        1.78399991989136,
+        1.58891844749451,
+        1.36223983764648
+      ],
+      "clip": "Animation",
+      "joints": [
+        "body",
+        "tab.L",
+        "paw.R",
+        "paw.L"
+      ],
+      "materials": 9,
+      "seconds": 2.0,
+      "triangles": 15288
+    },
+    "theatre": {
+      "bounds_m": [
+        10.6040000915527,
+        5.31500005722046,
+        5.56576442718506
+      ],
+      "materials": 21,
+      "triangles": 258672
+    }
+  },
+  "glb": {
+    "chick": {
+      "nodes": 7,
+      "materials": 10,
+      "triangles": 18820,
+      "bounds_m": [
+        1.4928901195526123,
+        1.7838322184979916,
+        1.4414339661598206
+      ],
+      "joints": [
+        "body",
+        "head",
+        "headset.R",
+        "wing.R",
+        "wing.L"
+      ],
+      "clip": "Animation",
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
+    },
+    "classic": {
+      "nodes": 6,
+      "materials": 9,
+      "triangles": 19448,
+      "bounds_m": [
+        1.735999882221222,
+        1.7189999222755432,
+        1.2057955861091614
+      ],
+      "joints": [
+        "body",
+        "crown",
+        "paw.R",
+        "paw.L"
+      ],
+      "clip": "Animation",
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
+    },
+    "crane": {
+      "nodes": 5,
+      "materials": 9,
+      "triangles": 6112,
+      "bounds_m": [
+        1.3716334104537964,
+        0.9121029675006866,
+        1.602798581123352
+      ],
+      "joints": [
+        "body",
+        "wing.R",
+        "wing.L"
+      ],
+      "clip": "Animation",
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
+    },
+    "fold": {
+      "nodes": 6,
+      "materials": 9,
+      "triangles": 15288,
+      "bounds_m": [
+        1.7839999198913574,
+        1.5889184474945068,
+        1.3622397780418396
+      ],
+      "joints": [
+        "body",
+        "tab.L",
+        "paw.R",
+        "paw.L"
+      ],
+      "clip": "Animation",
+      "seconds": 2,
+      "mesh_objects": 1,
+      "images": 0
+    },
+    "theatre": {
+      "nodes": 1,
+      "materials": 21,
+      "triangles": 258672,
+      "bounds_m": [
+        10.604000091552734,
+        5.315000236034393,
+        5.565764427185059
+      ],
+      "mesh_objects": 1,
+      "images": 0
+    }
+  },
+  "movie": {
+    "width": 1280,
+    "height": 720,
+    "codec": "H.264",
+    "frames": 24,
+    "seconds": 2,
+    "fps": 12,
+    "audio": false
+  },
+  "conservation": {
+    "chick": {
+      "match": true,
+      "fields": [
+        "triangles",
+        "materials",
+        "bounds_m",
+        "joints",
+        "clip",
+        "seconds"
+      ],
+      "extent_tolerance_m": 0.0001
+    },
+    "classic": {
+      "match": true,
+      "fields": [
+        "triangles",
+        "materials",
+        "bounds_m",
+        "joints",
+        "clip",
+        "seconds"
+      ],
+      "extent_tolerance_m": 0.0001
+    },
+    "crane": {
+      "match": true,
+      "fields": [
+        "triangles",
+        "materials",
+        "bounds_m",
+        "joints",
+        "clip",
+        "seconds"
+      ],
+      "extent_tolerance_m": 0.0001
+    },
+    "fold": {
+      "match": true,
+      "fields": [
+        "triangles",
+        "materials",
+        "bounds_m",
+        "joints",
+        "clip",
+        "seconds"
+      ],
+      "extent_tolerance_m": 0.0001
+    },
+    "theatre": {
+      "match": true,
+      "fields": [
+        "triangles",
+        "materials",
+        "bounds_m"
+      ],
+      "extent_tolerance_m": 0.0001
+    }
+  },
+  "checks": [
+    {
+      "name": "Blender adapter entry points",
+      "result": "pass",
+      "observed": [
+        "export_gltf",
+        "export_gltf",
+        "export_gltf",
+        "export_gltf",
+        "export_gltf",
+        "save_scene",
+        "render_scene"
+      ]
+    },
+    {
+      "name": "Native save and reopen",
+      "result": "pass",
+      "observed": "Mesh counts, polygon counts, materials and dimensions matched after reopening. No linked libraries."
+    },
+    {
+      "name": "Source-only Godot and cached PackedScene imports",
+      "result": "pass",
+      "observed": "Same measurements and joint lists in both VOXY_OK reports. The main scene also ran for 90 headless frames."
+    },
+    {
+      "name": "Original timing before correction",
+      "result": "fail",
+      "observed": "First GLB sample at 1/24 s. Godot rejected the duration in the playback test.",
+      "expected": "First sample at zero, duration 2 s."
+    },
+    {
+      "name": "Corrected timeline",
+      "result": "pass",
+      "observed": "Frames 0 to 48 at 24 fps. All 16 local joint poses changed by 0.375 s and returned at 2 s."
+    },
+    {
+      "name": "Live MCP transport",
+      "result": "not_run",
+      "observed": "dccmcp list returned zero instances. The local package entry points ran inside background Blender."
+    },
+    {
+      "name": "Godot pixel review, interaction and continuous playback",
+      "result": "not_run",
+      "observed": "Headless scene and animation data tests only. No application UI or display capture."
+    },
+    {
+      "name": "Unreal Interchange",
+      "result": "not_run",
+      "observed": "Import notes supplied. No Unreal host run."
+    },
+    {
+      "name": "Publication and browser review",
+      "result": "not_run",
+      "observed": "Held for owner review. No site entry or external upload."
+    },
+    {
+      "name": "Hero re-render",
+      "result": "pass",
+      "observed": "Reopened the revised master and reviewed the full still. Previous composition and original hero preserved in qa/before."
+    },
+    {
+      "name": "Performance loop",
+      "result": "pass",
+      "observed": "Decoded 24 frames. Inspected start, midpoint and final sample. Silent by design."
+    },
+    {
+      "name": "Orbit and cast coverage",
+      "result": "pass",
+      "observed": "Four 72-frame H.264 movies. Twelve distinct decoded samples per movie, with six samples per sheet. All eight pages inspected. See qa/README.md for angle-level findings."
+    },
+    {
+      "name": "Independent factory-startup rebuild",
+      "result": "pass",
+      "observed": {
+        "native_inventory_match": true,
+        "glb_measurements_match": true,
+        "hero_psnr_db": 55.570946
+      }
+    },
+    {
+      "name": "Supplemental object and image inventory",
+      "result": "pass",
+      "observed": "Read the retained Blender master and the JSON chunks of all five unchanged GLBs. Blender reported 14 scene objects and two viewer images. The exports contain 25 nodes including five nodes with a mesh, and zero glTF images. Joint and rig nodes count toward nodes only."
+    },
+    {
+      "name": "Bilingual case pages",
+      "result": "not_run",
+      "observed": "The case is held for review in unlisted-cases.json. No English or Chinese case page was generated for inspection."
+    },
+    {
+      "name": "Supplemental privacy scan",
+      "result": "pass",
+      "observed": "Ran validate_collection.sensitive_issues on the case text files and manifest. The case verifier also scanned the inventoried bytes for local Windows path prefixes. No matches. This automated check does not certify pixel content or rights clearance."
+    },
+    {
+      "name": "Visual continuity at loop boundary",
+      "result": "not_run",
+      "observed": "The Godot test sampled local joint transforms at 0, 0.375 and 2 seconds. Still-frame review did not include continuous playback across the boundary."
+    }
+  ],
+  "not_claimed": [
+    "Public redistribution clearance",
+    "Game-engine rendered imagery or performance budget",
+    "Live gateway or adapter server operation",
+    "Unreal verification",
+    "UV, intersection or collision certification",
+    "Independent review",
+    "Reverse-side design approval",
+    "Visibility through the solid backing",
+    "GPU viewport review or per-frame collision audit"
+  ],
+  "turntables": {
+    "revisions": [
+      "before",
+      "after"
+    ],
+    "baseline": "904aeb7",
+    "date": "2026-12-12",
+    "renderer": "Cycles CPU",
+    "samples": 3,
+    "max_bounces": 2,
+    "seed": 12,
+    "camera": "Orthographic. The stage camera moves around the complete static set. The cast rigs rotate in rest pose in a separate scene.",
+    "stage_elevation_deg": 14,
+    "cast_elevation_deg": 8,
+    "orbit_radius_m": 24,
+    "movie_frames": 72,
+    "fps": 12,
+    "seconds": 6,
+    "step_deg": 5,
+    "width": 1280,
+    "height": 720,
+    "sampled_frames": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66
+    ],
+    "sampled_angles_deg": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+    ],
+    "sheet_grid": [
+      2,
+      3
+    ],
+    "source": "Decoded final H.264 via FFmpeg select, scale and tile",
+    "report": "qa/README.md",
+    "comparison": "The three supplied F01–F03 STL profiles rendered from the same 12 azimuths plus the supplied hero, duck and cover artwork. No STL geometry shipped."
+  },
+  "revision_notes": [
+    {
+      "version": "360",
+      "date": "2026-12-12",
+      "change": "Rebuilt the apron and rear case, added folded paper facets, hem, ribbon loop, headset band and duck feathers. Re-exported and tested all five GLBs."
+    },
+    {
+      "version": "360-review",
+      "date": "2026-12-12",
+      "change": "Supplemental read-only counts, privacy scan, artifact links and check scopes for the existing 360° revision. No media or GLB changes."
+    }
+  ],
+  "supplemental_glb_totals": {
+    "nodes": 25,
+    "mesh_objects": 5,
+    "images": 0
+  }
+}
