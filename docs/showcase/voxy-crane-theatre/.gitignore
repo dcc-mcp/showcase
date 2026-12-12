@@ -1,0 +1,5 @@
+/build/
+/native/.godot/
+*.glb.import
+*.gd.uid
+*.blend1
