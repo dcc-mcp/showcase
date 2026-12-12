@@ -1,5 +1,22 @@
 # Acceptance: inspect what the audience will receive
 
+## Model and scene review
+
+For every 3D model, accessory and assembled scene, follow the pinned
+`studio/production/ORBIT.md` from `dcc-mcp/artwork`. Reopen the actual
+deliverable and render a full 360° baseline movie before fixing anything.
+Rotate a single asset at fixed orthographic scale or orbit the camera around
+the intact, frozen scene. Keep occluders and add separate passes for hidden
+parts. Check the encoded movie with FFprobe, then decode at least 12 views
+with FFmpeg at 30° intervals from 0° to 330° without a duplicate end frame.
+Inspect 90° and 270° at full resolution. Compare each view with its reference
+and previous version for silhouette, assembly, contact, intersections,
+occlusion and lighting. Mark inferred views. Fix the editable source,
+re-export, reopen, re-render and repeat the decoded review at matching angles.
+Keep both movies, settings, per-angle notes, source and export hashes and
+unverified receivers. Geometry changes invalidate prior evidence. A hero
+frame or process recording cannot establish this review.
+
 ## Native and audiovisual review
 
 Inspect the actual final pixels and intermediate/native views at useful scale.
