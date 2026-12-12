@@ -1,11 +1,14 @@
 extends Node3D
 
 # Blender (x,y,z) becomes Godot (x,z,-y). Cast GLBs stay origin-centred.
+# Both body cuts use the same actor, joint names and placement.
+@export_enum("standard", "fit") var chick_build: String = "standard"
+
 const PLACES := {
     "theatre": [Vector3.ZERO, 0.0],
     "classic": [Vector3(-1.939, 0.088, -0.015), 0.31],
     "fold": [Vector3(1.939, 0.088, -0.015), -0.27],
-    "chick": [Vector3(0, 0.088, 0.426), 0.18],
+    "chick": [Vector3(0, 0.088, 0.396), 0.18],
     "crane": [Vector3(0, 2.23, -0.025), -0.24],
 }
 
@@ -36,7 +39,8 @@ func _ready() -> void:
 
 func place(key: String) -> bool:
     # Source-only runs work without an editor cache. Exported projects use PackedScene.
-    var path := "res://cast/%s.glb" % key
+    var asset := "chick-fit" if key == "chick" and chick_build == "fit" else key
+    var path := "res://cast/%s.glb" % asset
     var actor: Node3D
     if ResourceLoader.exists(path, "PackedScene"):
         actor = load(path).instantiate()

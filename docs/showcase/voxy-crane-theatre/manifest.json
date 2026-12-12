@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reference": "Voxy studio system, hero, c and cover artwork, F01 to F03 prints. See validation.json.",
+  "reference": "https://github.com/dcc-mcp/artwork/tree/cc2d53d108921c6c9c85487d66fd2e06b5bb0fce/studio (historical reference_files only). See validation.json for the two supplied design reference hashes and current revision evidence.",
   "blender_application": "Blender",
   "blender_version": "5.1.1",
   "godot_application": "Godot Engine",
@@ -18,17 +18,22 @@
       "sha256": "386505c0e80a8c99033c86953ccd6963acdde079426e5be489e82b4911db97ab"
     },
     {
+      "path": "README.md",
+      "bytes": 9072,
+      "sha256": "86f1c9145ee8490f213043480c0c3a88c72c8293346e59aa8189a78e710bb2ae"
+    },
+    {
       "path": "hero.jpg",
-      "bytes": 104419,
-      "sha256": "25f8ae22b8a36e39e574a50c41db68b6f366238c7dd9d9b244a4076484260b78",
+      "bytes": 158371,
+      "sha256": "0b5ed03f94a81e3e44f0d1bb9cdca2e1edf92bf0b084aeafb164983620b67012",
       "width": 1280,
       "height": 720,
       "bit_depth": 8
     },
     {
       "path": "loop.mp4",
-      "bytes": 533738,
-      "sha256": "dd813910ad97f33fd949eec0a4138786ebeac91d4939d99329d1d44e35949716",
+      "bytes": 536488,
+      "sha256": "ba9892add7b6d23ca62f84e49315cf20dc9b2a4da19f19d23539181f6d2fb757",
       "width": 1280,
       "height": 720,
       "codec": "H.264",
@@ -38,11 +43,19 @@
       "audio": false
     },
     {
-      "path": "native/cast/chick.glb",
-      "bytes": 551884,
-      "sha256": "5eb512cb7fe895298382615bfb42819c098b3ce0dce7a009267db046ec5dccd2",
+      "path": "native/cast/chick-fit.glb",
       "container": "glTF 2.0 binary",
-      "nodes": 7,
+      "dependencies": [],
+      "bytes": 1259240,
+      "sha256": "881c0151cb375e62d604447a4fef399bc52aa0996fceacff85ad932ffd498f27",
+      "nodes": 8
+    },
+    {
+      "path": "native/cast/chick.glb",
+      "bytes": 1259240,
+      "sha256": "66c1cf4b9268dc2c52c9805f0c7cc5348a912b7bb08e575796bc200d031ebb9e",
+      "container": "glTF 2.0 binary",
+      "nodes": 8,
       "dependencies": []
     },
     {
@@ -89,34 +102,39 @@
     },
     {
       "path": "native/test.gd",
-      "bytes": 3167,
-      "sha256": "f0afa1babcc0d06ba60adae9c35675e229b391beab3ed08ff5d37894150eb209"
+      "bytes": 5027,
+      "sha256": "401321c2690589afb631628bbdcc464b3399a5f802ab5cc14a2cbfe87f0a5177"
     },
     {
       "path": "native/theatre.gd",
-      "bytes": 2641,
-      "sha256": "8c4e3f2140a4054a4443c897d29f9939db5c25987055a429aeb414f4ddeb018b"
+      "bytes": 2858,
+      "sha256": "b056847f81e00cdf17c555f0d251ef4d975e59584565ffd953e3493b42b79e7d"
+    },
+    {
+      "path": "qa/README.md",
+      "bytes": 9017,
+      "sha256": "890139e42fb617f4b7780278a991cc6c613df28bdc2011dcdc6f9fae4a80fcfd"
     },
     {
       "path": "qa/after/cast-1.jpg",
-      "bytes": 190463,
-      "sha256": "bca4f411459227079ef95a7c1dc6dc3fc3383985c2e459c2dd9d4d8675aefc14",
+      "bytes": 192088,
+      "sha256": "772dcab28836235da5f5859dd604fdb1c423664efa2825f3bd218d3585568df9",
       "width": 1540,
       "height": 1304,
       "bit_depth": 8
     },
     {
       "path": "qa/after/cast-2.jpg",
-      "bytes": 183939,
-      "sha256": "f6cbbd4a49da54e1fa434bca3c5309de8b54d588bd237755544f5b19402cefbc",
+      "bytes": 183210,
+      "sha256": "4f840a6decea5dc99801ae074c325d9a745bafa41a7c2aa322f82d6124a5f8c1",
       "width": 1540,
       "height": 1304,
       "bit_depth": 8
     },
     {
       "path": "qa/after/cast.mp4",
-      "bytes": 1284875,
-      "sha256": "7f529517360954d909bcfca386126aef021d7f26003f9a5d4b2601cbb7ef5be4",
+      "bytes": 1267808,
+      "sha256": "e221d7adcd3efaa27987dd961bab24e94b94d19749a1d5909045016493a64941",
       "width": 1280,
       "height": 720,
       "codec": "H.264",
@@ -127,24 +145,24 @@
     },
     {
       "path": "qa/after/stage-1.jpg",
-      "bytes": 408745,
-      "sha256": "09b5e8390c017ccb0a28bc35d62d73003209176f5357b45bed659ffe9863a0cd",
+      "bytes": 409459,
+      "sha256": "4087cb5b1e3ccb8aa474ddcb48c6d1d02a07eb0fdfe7bf4b667e11ec85a7e3ca",
       "width": 1540,
       "height": 1304,
       "bit_depth": 8
     },
     {
       "path": "qa/after/stage-2.jpg",
-      "bytes": 383713,
-      "sha256": "2826834c343acae3b49c0db7abb76c9a4ffab85e6f8d7bc2f5c602a2e1595b5f",
+      "bytes": 383673,
+      "sha256": "e86597c8f3c7b336689674bbf987f541729238326df7066901959ab4e73b1e4d",
       "width": 1540,
       "height": 1304,
       "bit_depth": 8
     },
     {
       "path": "qa/after/stage.mp4",
-      "bytes": 3360223,
-      "sha256": "e5ad69125e9fd458458658c671e524b9306a6dd7c26a9554805a88e63be82364",
+      "bytes": 3366858,
+      "sha256": "007c4433ffb9947a2cbe1a633b772bfcc80d09790f3c0203f7653de68d3a2556",
       "width": 1280,
       "height": 720,
       "codec": "H.264",
@@ -240,24 +258,19 @@
       "sha256": "66a14608eea01e6b56afa5d53a98324d62ba9d8591a1be685f3a88a06dcc38a5"
     },
     {
-      "path": "qa/README.md",
-      "bytes": 6438,
-      "sha256": "1b02652252efa4e4585b47e6b3f411b15d301f9285c28ee82610b5b4df630887"
-    },
-    {
-      "path": "README.md",
-      "bytes": 6691,
-      "sha256": "fc71340acf6eddf50d5066e6b677653e4510555fe44ab320ebda21f4b5b36fa8"
-    },
-    {
       "path": "recipe/build.py",
-      "bytes": 6795,
-      "sha256": "5b4e7d862937d66ce16d23d5084e0ef8a6eba8fd1dca90e9095a90df3272511b"
+      "bytes": 9135,
+      "sha256": "9647801759c7c38fcfd9d9008356c814fb15d5da5031236ec8383ee49013742c"
     },
     {
       "path": "recipe/cast.py",
-      "bytes": 7068,
-      "sha256": "66411c1657738be5cef44cbb5bbec44d7c6517a39a5eb11b46b717d5a2b02043"
+      "bytes": 5188,
+      "sha256": "44d038c2a597be5820615321222ae3f1eb39869c12cc1303a84eae599db513ed"
+    },
+    {
+      "path": "recipe/duck.py",
+      "bytes": 8424,
+      "sha256": "66c412781390dd6f1ea4f46591f014cdc107b70c411b6ee87cdae5ddcf676cd7"
     },
     {
       "path": "recipe/movie.py",
@@ -276,8 +289,8 @@
     },
     {
       "path": "recipe/shapes.py",
-      "bytes": 7489,
-      "sha256": "337cd0a255adac0ccde3850a3b6177e1a332628cc249d81e4cdd323e4b5bea60"
+      "bytes": 7598,
+      "sha256": "961c6a42064595800bf2e85b31d0975e67b6b556c35f9307296a86e64c15043a"
     },
     {
       "path": "recipe/sheets.py",
@@ -291,13 +304,13 @@
     },
     {
       "path": "recipe/verify.py",
-      "bytes": 4608,
-      "sha256": "298bca035683e2294f434446e99fc37349e7e125eac10b87de734bd5b7a700ef"
+      "bytes": 5939,
+      "sha256": "9e9b824e85674fdfe9353440b9825a18c0247db510e9cab625eda5198b3c0714"
     },
     {
       "path": "validation.json",
-      "bytes": 18686,
-      "sha256": "24c241c5b2573752dce2901d61dab2f33cc6375ab5ba15bf8445ba3efcc776d5"
+      "bytes": 30277,
+      "sha256": "1a60e3c198ebccff629e01a43fc38c45e6f30cee6bd30f1e68bb8b0add351a39"
     }
   ]
 }
