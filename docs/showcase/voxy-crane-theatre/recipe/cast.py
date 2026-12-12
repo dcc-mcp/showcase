@@ -1,6 +1,7 @@
 """Voxy pets in local space, facing -Y. Each builder returns joint pivots in metres."""
 from math import pi, sin, cos
 from shapes import Form
+from duck import chick
 
 
 def eyes(f, x, y, z, radius, tilt):
@@ -77,43 +78,6 @@ def fold():
     f.box("tabBack", (.673, -.129, 1.215), (.444, .105, .156), .027, (0, .841, .438))
     f.box("cobalt", (.643, -.084, 1.193), (.402, .063, .122), .02, (0, 1.107, .731))
     f.box("amber", (.489, -.428, 1.296), (.115, .049, .115), .015, (0, -.71, 0))
-    return f, pivots
-
-
-def chick():
-    f = Form()
-    f.ball("butter", (0, 0, .45), (.628, .565, .45), n=36, taper=.18)
-    # Three swept feathers meet at a single low root as in the rear duck study.
-    for i in (-1, 0, 1):
-        f.ball("gold" if i else "butter", (.107*i, .545, .362 if i else .401),
-               (.108, .131, .214 if i else .251), (-.612, i*.648, 0), taper=-.18)
-    pivots = {"body": (0, 0, .42), "head": (0, 0, .815), "headset.R": (-.556, 0, 1.14)}
-    for s, joint in [(-1, "wing.R"), (1, "wing.L")]:
-        for toe in (-1, 0, 1):
-            f.ball("bill", (.339*s+.07*toe, -.405, .117), (.08, .136, .115 if toe else .149),
-                   (-.3, .22*toe, 0), n=16)
-        pivots[joint] = (s*.49, -.077, .697)
-        f.joint = joint
-        f.ball("gold", (s*.585, -.172, .537), (.145, .217, .267), (-.46, -.34*s, 0))
-        f.joint = "body"
-    f.joint = "head"
-    f.ball("butter", (0, -.015, 1.033), (.572, .511, .482), n=40, taper=.09)
-    eyes(f, .196, -.468, 1.077, .099, .34)
-    f.ball("plum", (0, -.536, .933), (.108, .078, .086))
-    f.ball("coral", (0, -.566, .905), (.094, .077, .051))
-    f.ball("bill", (0, -.57, .966), (.145, .139, .048))
-    f.line("ink", [(.57*cos(i*pi/32), 0, 1.05+.488*sin(i*pi/32)) for i in range(33)], .04)
-    f.line("ink", [(.563*cos(t), .479*sin(t), 1.121+.028*sin(t))
-                   for t in (pi*i/36 for i in range(37))], .032)
-    f.line("gold", [(.128*(1-i/28)*cos(.31*i-1.73), -.076,
-                     1.613+.133*(1-i/28)*sin(.31*i-1.73)) for i in range(22)], .059)
-    for s in (1, -1):
-        if s < 0:
-            f.joint = "headset.R"
-        f.ball("ink", (s*.551, -.067, 1.119), (.108, .186, .196))
-        f.ball("tabBack", (s*.61, -.073, 1.119), (.078, .145, .149))
-        f.line("tab", [(s*.651, -.067-.142*cos(t), 1.119+.15*sin(t))
-                       for t in (.88+i*.185 for i in range(26))], .038)
     return f, pivots
 
 

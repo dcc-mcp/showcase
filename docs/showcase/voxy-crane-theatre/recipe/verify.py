@@ -38,6 +38,11 @@ def glb(path):
     clip = doc["animations"][0]
     assert {c["target"]["node"] for c in clip["channels"]} == set(skin["joints"])
     assert acc[skin["inverseBindMatrices"]]["count"] == len(skin["joints"])
+    if path.stem in ("chick", "chick-fit"):
+        names = {doc["nodes"][i]["name"]: i for i in skin["joints"]}
+        assert set(names) == {"body", "head", "headset.R", "headset.L", "wing.R", "wing.L"}
+        assert set(doc["nodes"][names["head"]]["children"]) == {names["headset.R"], names["headset.L"]}
+        assert {"pad", "indigo", "piping", "chestnut", "espresso"} <= {m["name"] for m in doc["materials"]}
     for s in clip["samplers"]:
         time = acc[s["input"]]
         assert time["min"] == [0] and time["max"] == [2]
@@ -48,13 +53,17 @@ def glb(path):
 
 def compare(runtime):
     files = {p.stem: glb(p) for p in ASSETS.glob("*.glb")}
-    assert set(files) == set(runtime) == {"classic", "fold", "chick", "crane", "theatre"}
+    assert set(files) == set(runtime) == {"classic", "fold", "chick", "chick-fit", "crane", "theatre"}
+    assert files["chick-fit"]["bounds_m"][0] < files["chick"]["bounds_m"][0]
+    assert files["chick-fit"]["bounds_m"][1] == files["chick"]["bounds_m"][1]
     for key, asset in files.items():
         actual = runtime[key]
         for field in ("triangles", "materials", "seconds", "clip"):
             assert asset.get(field) == actual.get(field), (key, field)
         assert set(asset.get("joints", [])) == set(actual.get("joints", [])), key
-        assert all(abs(a-b)<.0001 for a, b in zip(asset["bounds_m"], actual["bounds_m"])), key
+        bounds = actual["bounds_m"]
+        assert isinstance(bounds, list) and len(bounds) == 3, key
+        assert all(abs(a - b) < .0001 for a, b in zip(asset["bounds_m"], bounds)), key
     return files
 
 
@@ -81,12 +90,27 @@ def check_counts(data):
 
 def verify():
     data = json.loads((ROOT / "validation.json").read_text(encoding="utf8"))
-    if len(sys.argv) > 1:
-        log = Path(sys.argv[1]).read_text(encoding="utf8")
-        compare(json.loads(next(line[8:] for line in log.splitlines() if line.startswith("VOXY_OK "))))
+    seen_reports = set()
+    for arg in sys.argv[1:]:
+        lines = Path(arg).read_text(encoding="utf-8-sig").splitlines()
+        reports = [line for line in lines if line.startswith(("VOXY_OK ", "VOXY_FIT_OK "))]
+        assert reports, "Missing Godot test output"
+        for line in reports:
+            prefix, payload = line.split(" ", 1)
+            observed = json.loads(payload)
+            assert set(observed) == {"classic", "fold", "chick", "crane", "theatre"}
+            if prefix == "VOXY_FIT_OK":
+                observed["chick-fit"] = observed.pop("chick")
+            compare({**data["godot"], **observed})
+            seen_reports.add(prefix)
+    if sys.argv[1:]:
+        missing = {"VOXY_OK", "VOXY_FIT_OK"} - seen_reports
+        assert not missing, f"Missing Godot reports: {sorted(missing)}"
     assert compare(data["godot"]) == data["glb"]
     inventory = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
     check_counts(data)
+    for rel, digest in data["chick_revision"]["sources"].items():
+        assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == digest, rel
     check_artifact_row(inventory)
     for entry in inventory["files"]:
         payload = (ROOT / entry["path"]).read_bytes()
@@ -97,4 +121,6 @@ def verify():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Validation requires Python assertions")
     verify()

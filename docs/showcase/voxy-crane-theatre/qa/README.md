@@ -11,7 +11,30 @@ Read each sheet from left to right and top to bottom. The camera starts on Blend
 
 The original [hero](before/hero.jpg), [performance](before/loop.mp4), [measurements](before/validation.json) and [historical inventory](before/manifest.json) belong to `904aeb7`. Its inventory paths refer to that revision’s case root. The [revised hero](../hero.jpg) and [performance](../loop.mp4) retain the camera composition. The [current inventory](../manifest.json) covers both sets of evidence.
 
-## Angle review
+## Xiao C revision
+
+The after movies show the current standard cut. The before movies remain the historical 904aeb7 evidence. The immediate pre-change masters, detailed standalone turns and decoded angle records are kept in the separate review handoff. The older observations below document the original set rebuild.
+
+| Angle | Current complete stage and cast, decoded at 5° per frame |
+| --- | --- |
+| 0° | Keyboard, keycap and notebook separate. The centre duck has two thin inward-facing arcs and a lighter bib. |
+| 30° | Left-facing bill and near cup read together. Far ear narrows. The proscenium remains inside the frame. |
+| 60° | Near cup shows its opening. The far cup is edge-on. Fold begins to overlap the right side of the seating line. |
+| 90° | The window through the wings of the set is narrow. Fold overlaps the duck. Check the isolated left-facing profile. |
+| 120° | Right wall and the back hide almost all of the trio. Shell thickness and tail are visible in the cast turn. |
+| 150° | Rear crane relief takes over. The separate turn shows the curved band and tail root. |
+| 180° | Rear panel, stars and wing relief intact. Rear duck view has a centred tuft and no second strap. |
+| 210° | The opposite moulding catches the rim light. Wing and tail separate on the individual turn. |
+| 240° | The left return hides Xiao C. The far arc recedes naturally behind its cup. |
+| 270° | Classic masks the lower body. The isolated right-facing bill and opening point the same way. |
+| 300° | The operator side of the keyboard returns. The opposite cup and cheek are clear. |
+| 330° | All three faces return. The two arcs foreshorten differently with the angled head pose. |
+
+The earlier placement intersected the keycap on frames 24 through 42. The duck moved 0.030 m toward the backing for both cuts. The corrected placement cleared the set and the other performers at all 49 integer samples. Integer-frame surface checks cover both cuts at 24 fps including the loop seam. Contacts inside assembled toys are intentional. These checks do not certify subframe collision freedom.
+
+The [revision record](../validation.json) binds the immediate baseline and reopened solo movies by hash. The fit silhouette narrows at the waist in the front and rear views. At 90° and 270° the shallow seams open toward the bill on both cuts. The hidden back is an inferred design. The packaged stage footage cannot establish fit placement or continuous clearance on its own.
+
+## Historical angle review
 
 I compared each pair of sheets with the same azimuths rendered from F01, F02 and F03 in a separate clay scene. The prints guide silhouette only. The portrait and cover guide color, crown clearance, hem, ribbon and paper folds. The duck sheet also shows the back of the headphones and a three-lobed tail. The new rear housing is an original interpretation of the crane motif.
 
@@ -39,9 +62,9 @@ Each silent orbit contains 72 frames at 12 fps, advancing 5° per frame. Frame 7
 From the case directory, after the [main build](../README.md), run the following on a scratch copy. To reproduce the originals, use the baseline master with these same inspection scripts and change the output label to `before`.
 
 ```sh
-blender -b --factory-startup build/theatre.blend --python-exit-code 1 -P recipe/orbit.py -- after stage
+blender --background --factory-startup --disable-autoexec build/theatre.blend --python-exit-code 1 -P recipe/orbit.py -- after stage
 python -B recipe/sheets.py after stage
-blender -b --factory-startup build/theatre.blend --python-exit-code 1 -P recipe/orbit.py -- after cast
+blender --background --factory-startup --disable-autoexec build/theatre.blend --python-exit-code 1 -P recipe/orbit.py -- after cast
 python -B recipe/sheets.py after cast
 python -B recipe/sheets.py --check
 ```
@@ -49,7 +72,7 @@ python -B recipe/sheets.py --check
 For local print comparison, [reference.py](../recipe/reference.py) accepts the directory containing the supplied STL files. The resulting clay views stay under the ignored build folder.
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P recipe/reference.py -- "$PRINT_DIR"
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 -P recipe/reference.py -- "$PRINT_DIR"
 ```
 
 ## Remaining limits

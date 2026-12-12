@@ -25,7 +25,7 @@ def paint(key):
         return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
     color = tuple(map(linear, (0, 2, 4))) + (1,)
     mat.diffuse_color = shader.inputs["Base Color"].default_value = color
-    shader.inputs["Roughness"].default_value = .24 if key in ("plum", "amber") else .46
+    shader.inputs["Roughness"].default_value = .24 if key in ("plum", "amber", "espresso", "chestnut") else .46
     if key in ("honey", "amber"):
         shader.inputs["Metallic"].default_value = .46
     if key in ("glow", "mint"):
@@ -54,7 +54,8 @@ class Form:
         self.weights.setdefault(self.joint, []).extend(range(start, len(self.vertices)))
         for f in bm.faces:
             self.faces.append([start + v.index for v in f.verts])
-            self.surfaces.append((key, smooth))
+            material = key[f.material_index] if isinstance(key, tuple) else key
+            self.surfaces.append((material, smooth))
         bm.free()
 
     def ball(self, key, pos, size, rot=(0, 0, 0), n=24, taper=0):
