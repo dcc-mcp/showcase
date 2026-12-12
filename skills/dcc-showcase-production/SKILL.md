@@ -15,6 +15,11 @@ package. Do not build another runtime, installer, or marketplace.
 
 ## Product visuals and host evidence
 
+Use [Artwork 0.2.0-rc.1](https://github.com/dcc-mcp/artwork/tree/93d5f7b55ddb6877c1e3857d3e64252e6b17d667).
+Resolve the paths below from that revision’s repository root, even when the
+skill is installed separately. Verify the source bytes against the
+[bundled SHA-256 list](references/artwork.lock.json).
+
 Before designing or changing a DCC-MCP interface or visual, read `README.md`,
 `studio/system.json`, `studio/ui/README.md`, `studio/ui/tokens.css` and
 `studio/brand/README.md` in **dcc-mcp/artwork**. Reuse shared components and
