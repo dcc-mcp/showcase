@@ -37,7 +37,7 @@ godot --headless --path native --quit-after 90
 python -B recipe/verify.py
 ```
 
-For a combined check, pass UTF-8 console logs to `python -B recipe/verify.py standard.log fit.log`. Keep logs outside the case directory. Without logs, the script checks recorded measurements and the inventory only. Test assertions must remain enabled.
+For a combined check, pass UTF-8 console logs to `python -B recipe/verify.py standard.log fit.log`. Supply at least one `VOXY_OK` and one `VOXY_FIT_OK` report across the logs. Every supplied file must contain a report. Keep logs outside the case directory. Without logs, the script checks recorded measurements and the inventory only. Test assertions must remain enabled.
 
 For a cache-based check, run `godot --headless --path native --import` before the same test. For a local desktop performance, open `native/project.godot` in Godot and run the main scene. No add-ons or network services are needed. A packaged game should include every GLB as an imported resource because the names are resolved at runtime.
 

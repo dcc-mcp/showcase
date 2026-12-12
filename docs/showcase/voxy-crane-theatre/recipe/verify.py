@@ -90,6 +90,7 @@ def check_counts(data):
 
 def verify():
     data = json.loads((ROOT / "validation.json").read_text(encoding="utf8"))
+    seen_reports = set()
     for arg in sys.argv[1:]:
         lines = Path(arg).read_text(encoding="utf-8-sig").splitlines()
         reports = [line for line in lines if line.startswith(("VOXY_OK ", "VOXY_FIT_OK "))]
@@ -101,6 +102,10 @@ def verify():
             if prefix == "VOXY_FIT_OK":
                 observed["chick-fit"] = observed.pop("chick")
             compare({**data["godot"], **observed})
+            seen_reports.add(prefix)
+    if sys.argv[1:]:
+        missing = {"VOXY_OK", "VOXY_FIT_OK"} - seen_reports
+        assert not missing, f"Missing Godot reports: {sorted(missing)}"
     assert compare(data["godot"]) == data["glb"]
     inventory = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
     check_counts(data)

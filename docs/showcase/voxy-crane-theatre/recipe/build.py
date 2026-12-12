@@ -191,8 +191,6 @@ else:
     bpy.context.scene.render.filepath = hero
     if "--no-hero" not in sys.argv:
         bpy.ops.render.render(write_still=True)
-(OUT / "blender.json").write_text(json.dumps(dict(meshes=before, adapter_calls=calls,
-    reopen=True, blender=bpy.app.version_string), indent=2), encoding="utf8")
 
 # Rebuild from the same geometry, with no LibraryWeakReference to a scratch file.
 for file_id, cut in (("chick", "standard"), ("chick-fit", "fit")):
@@ -212,3 +210,5 @@ for file_id, cut in (("chick", "standard"), ("chick-fit", "fit")):
     assert len(bpy.context.scene.objects) == 2 and not bpy.data.libraries
     assert not bpy.utils.blend_paths()
 bpy.ops.wm.open_mainfile(filepath=master)
+(OUT / "blender.json").write_text(json.dumps(dict(meshes=before, adapter_calls=calls,
+    reopen=True, blender=bpy.app.version_string), indent=2), encoding="utf8")
