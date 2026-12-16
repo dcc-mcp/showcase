@@ -30,8 +30,8 @@ npx --yes skills@1.5.22 add dcc-mcp/showcase --skill dcc-showcase-production
 The pinned installer's local `add . --list` was tested against this source and
 discovered exactly `dcc-showcase-production` without installing it. This is an
 installation option requiring the user's authorization, not a command
-to run automatically. During Draft review use the checked-out source above;
-main will not contain this Skill until merge. Verify the installed copy and
+to run automatically. During Draft review, use the checked-out source at the
+reviewed commit. Verify the installed copy and
 restart hosts that discover skills at startup. No ClawHub slug, npm package,
 marketplace entry, release archive or cross-agent installation is claimed by
 this source change. Those would need separately verified distribution work.
