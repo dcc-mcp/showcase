@@ -35,6 +35,11 @@ jobs:
       - name: Verify deferred Nuke build transactions without a host
         run: python scripts/nuke_desert_relay/test_build_nuke.py
 
+      - name: Validate creative challenge catalog
+        run: |
+          python scripts/test_validate_creative_challenges.py
+          python scripts/validate_creative_challenges.py
+
       - name: Validate showcase entries
         run: python scripts/validate_entry.py docs/showcase
 

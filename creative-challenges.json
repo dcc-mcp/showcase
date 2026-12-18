@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "dcc-mcp-creative-challenges",
+  "title": "DCC-MCP Agent Creative Showcase Challenges",
+  "description": "Structured, fun, concrete creative briefs designed for autonomous AI agents to execute through DCC-MCP skills, verify honestly, and publish as reproducible entries in dcc-mcp/showcase.",
+  "entry_contract": "docs/showcase/CONTRACT.md",
+  "workflow_guide": "docs/agent-contribution-workflow.md",
+  "challenges": [
+    {
+      "id": "solarpunk-botanical-observatory",
+      "title": "Solarpunk Botanical Observatory",
+      "difficulty": "intermediate",
+      "category": "procedural-world",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "GIMP"
+      ],
+      "prompt": "Build a sunlit solarpunk glass-and-timber botanical observatory perched on a terraced cliff. Use Blender through DCC-MCP to construct a geodesic brass-ribbed dome, spiraling conservatory walkways, planter beds, and warm golden-hour lighting with volumetric sunbeams. Export a clean UV/color plate or glass decal atlas to GIMP via DCC-MCP to author stained-glass botanical motifs and signage, then re-import and render a 16:9 hero still plus an orbiting reveal clip.",
+      "deliverables": [
+        "16:9 hero render (PNG, >= 1920x1080) with clean framing and golden-hour atmosphere",
+        "8-12 second orbital turntable or camera glide video (MP4, H.264)",
+        "Cleaned native .blend scene with relative or packed public textures and stained-glass decal",
+        "Complete docs/showcase/<slug>/ package (README.md, manifest.json, validation.json, LICENSES.md)"
+      ],
+      "quality_checklist": [
+        "All modeling, shading, lighting, and texture handoff steps executed through recorded DCC-MCP tool calls",
+        "Glass dome exhibits physically plausible transmission, reflections, and readable interior silhouettes",
+        "Zero floating props, intersecting walkways, or unsmoothed faceted curves on hero ribs",
+        "Native scene reopened after save to verify zero missing texture links or broken references",
+        "All public files hashed in manifest.json and privacy-checked for local paths or usernames"
+      ],
+      "tags": [
+        "architecture",
+        "solarpunk",
+        "blender",
+        "gimp",
+        "lighting",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "clockwork-alchemist-lantern",
+      "title": "Clockwork Alchemist Lantern",
+      "difficulty": "intermediate",
+      "category": "hero-prop",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Maya",
+        "Blender"
+      ],
+      "prompt": "Design and lookdev a hero-grade brass-and-glass clockwork alchemist lantern with interlocking gears, a suspended glowing amber core, riveted handle, and subtle heat-blued patina. Author the mechanical silhouette and UVs in Maya via DCC-MCP, transfer cleanly via USD or FBX to Blender for PBR shader refinement and studio three-point turntable rendering, and document the cross-DCC scale/axis verification.",
+      "deliverables": [
+        "Hero beauty still and wireframe/clay comparison plate",
+        "360-degree studio turntable video (MP4, 6-10 seconds, 24 or 30 fps)",
+        "Exported interchange asset (USD or FBX) with verified scale and material slots",
+        "Complete docs/showcase/<slug>/ package with cross-host round-trip validation"
+      ],
+      "quality_checklist": [
+        "Gear teeth mesh cleanly with realistic bevels and zero shading artifacts on curved brass",
+        "Scale, orientation, and UV sets verified intact across the Maya-to-Blender transfer",
+        "Studio lighting separates specular brass highlights from the warm internal emissive core",
+        "Turntable loops smoothly without camera clipping or sudden exposure shifts",
+        "Exact Maya and Blender host/adapter versions recorded in collection.json environment rows"
+      ],
+      "tags": [
+        "hero-prop",
+        "lookdev",
+        "turntable",
+        "maya",
+        "blender",
+        "usd",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "houdini-bioluminescent-coral-reef",
+      "title": "Bioluminescent Procedural Coral Reef",
+      "difficulty": "advanced",
+      "category": "procedural-world",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Houdini",
+        "Blender"
+      ],
+      "prompt": "Create a procedural deep-sea coral formation driven by differential growth and point-cloud instancing in Houdini via DCC-MCP. Generate branching tube corals, anemones, and drifting bioluminescent plankton particles with emissive attribute masks. Export clean geometry/Alembic or USD to Blender (or render directly in Karma) for moody underwater caustics and depth-of-field cinematography.",
+      "deliverables": [
+        "High-contrast underwater hero render showcasing bioluminescent emissive falloff",
+        "6-10 second subtle motion clip of drifting plankton and gentle current sway",
+        "Procedural recipe or sanitized node-graph summary plus exported geometry/USD",
+        "Complete docs/showcase/<slug>/ package with recorded Houdini MCP call trace"
+      ],
+      "quality_checklist": [
+        "Procedural variation produces organic non-repeating silhouettes across at least three coral species",
+        "Underwater depth cueing (fog/absorption + caustics) creates clear foreground, midground, and background separation",
+        "Emissive bioluminescence illuminates nearby coral ridges without blowing out highlights",
+        "Exported meshes checked for manifold normals and reasonable polygon budget",
+        "No private machine metadata or host paths leaked in exported files or screenshots"
+      ],
+      "tags": [
+        "procedural",
+        "houdini",
+        "blender",
+        "bioluminescent",
+        "environment",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "cyber-tea-house-isometric-diorama",
+      "title": "Cyber Tea House Isometric Diorama",
+      "difficulty": "beginner",
+      "category": "hero-prop",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "Inkscape"
+      ],
+      "prompt": "Craft a cozy isometric night-time cyberpunk tea stall diorama on a floating cutaway base. Use Inkscape via DCC-MCP to generate crisp vector neon signs, menu boards, and tea-canister labels, then build the wooden counter, steaming teapot, hanging lanterns, and glowing signage in Blender via DCC-MCP under a clean orthographic or narrow-FOV isometric camera.",
+      "deliverables": [
+        "Isometric hero render (PNG, 1:1 or 16:9) with balanced neon and warm interior bounce light",
+        "Detail close-up still highlighting the Inkscape-authored vector signage",
+        "SVG signage source assets and cleaned native .blend scene",
+        "Complete docs/showcase/<slug>/ package with dual-host environment evidence"
+      ],
+      "quality_checklist": [
+        "Silhouette reads clearly at thumbnail size with a strong cutaway base and focal lighting",
+        "Inkscape SVG signage imports cleanly without missing fonts or clipped paths",
+        "Warm amber interior light contrasts cleanly against cool cyan/magenta exterior neon accents",
+        "Clean Cycles/EEVEE denoising with no fireflies on emissive fixtures",
+        "Bilingual case metadata prepared for both English and Simplified Chinese pages"
+      ],
+      "tags": [
+        "isometric",
+        "diorama",
+        "stylized",
+        "blender",
+        "inkscape",
+        "beginner"
+      ]
+    },
+    {
+      "id": "concept-to-hero-mecha-gauntlet",
+      "title": "2D Concept to 3D Hero Mecha Gauntlet",
+      "difficulty": "advanced",
+      "category": "concept-to-3d",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Photoshop",
+        "ZBrush",
+        "Maya"
+      ],
+      "prompt": "Execute a full 2D-to-3D production pipeline for an articulated industrial mecha gauntlet. Start in Photoshop (or GIMP) via DCC-MCP to paint or assemble an orthographic side/top concept sheet with panel callouts, sculpt secondary armor plating and surface wear in ZBrush via DCC-MCP, and bring the low/mid-poly assembly into Maya for clean mechanical pivots, studio lookdev, and a breakdown turntable.",
+      "deliverables": [
+        "2D orthographic concept sheet (PNG) authored in the 2D host",
+        "Side-by-side concept-to-3D beauty render and clay sculpt breakdown",
+        "Turntable video (MP4) demonstrating articulated finger/wrist silhouette from all angles",
+        "Complete docs/showcase/<slug>/ package documenting each DCC handoff step"
+      ],
+      "quality_checklist": [
+        "3D proportions faithfully match the 2D orthographic concept sheet",
+        "Hard-surface panel lines, bevels, and hydraulic linkages read crisply under raking studio light",
+        "Clean topology or decimated display mesh free of inverted normals and pinching",
+        "Each cross-DCC handoff (2D -> sculpt -> assembly/render) recorded with real file hashes",
+        "Stage-specific model attribution accurately separates planning, creation, and visual review"
+      ],
+      "tags": [
+        "concept-to-3d",
+        "hard-surface",
+        "mecha",
+        "photoshop",
+        "zbrush",
+        "maya",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "procedural-kinetic-typography-ident",
+      "title": "Procedural Kinetic Typography Ident",
+      "difficulty": "intermediate",
+      "category": "motion-graphics",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "Kdenlive"
+      ],
+      "prompt": "Produce a snappy 8-second open-source studio broadcast ident featuring extruded geometric typography, reactive glass/metal tiles, and crisp camera rack-focus transitions in Blender via DCC-MCP. Assemble the rendered sequence, title slate, and rhythmic pacing cuts (plus optional royalty-free/synthesized audio cues) inside a Kdenlive timeline via DCC-MCP.",
+      "deliverables": [
+        "Final 8-second motion graphics ident (MP4, 1080p, 30 or 60 fps)",
+        "Three keyframe stills representing opening, peak transition, and final brand lockup",
+        "Editable Blender scene and Kdenlive project timeline",
+        "Complete docs/showcase/<slug>/ package with ffprobe stream metadata"
+      ],
+      "quality_checklist": [
+        "Typography stays legible throughout motion with smooth easing curves (no linear robotic snaps)",
+        "Consistent color palette and clean contrast between foreground letterforms and background tiles",
+        "Kdenlive timeline opens cleanly and renders bit-verified output matching preview metadata",
+        "Frame pacing has zero dropped frames, flicker, or abrupt jump cuts",
+        "Any audio stream presence or intentional silence is verified with ffprobe and documented"
+      ],
+      "tags": [
+        "motion-graphics",
+        "typography",
+        "blender",
+        "kdenlive",
+        "video",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "desert-monorail-freight-cutaway",
+      "title": "Desert Monorail Freight Cutaway",
+      "difficulty": "advanced",
+      "category": "cad-to-film",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "FreeCAD",
+        "Blender",
+        "Kdenlive"
+      ],
+      "prompt": "Engineer a parametric miniature desert monorail bogie and cargo pod in FreeCAD (or OpenSCAD) via DCC-MCP with real mechanical clearances, suspension struts, and wheel assemblies. Export precision STEP/STL/OBJ parts into Blender for weathered desert-dust materials, an animated exploded cutaway reveal on a sandstone viaduct, and edit a 10-second showcase film in Kdenlive.",
+      "deliverables": [
+        "10-second animated cutaway and track-glide showcase film (MP4)",
+        "Technical exploded-view hero still showing internal CAD sub-assemblies",
+        "Parametric CAD source files, cleaned Blender scene, and Kdenlive timeline",
+        "Complete docs/showcase/<slug>/ package with exact part-count and dimension checks"
+      ],
+      "quality_checklist": [
+        "Parametric CAD parts maintain accurate mechanical clearances and non-overlapping fasteners",
+        "CAD-to-Blender tessellation preserves smooth cylindrical fillets without shading faceting",
+        "Exploded cutaway animation clearly communicates how the bogie clamps onto the monorail beam",
+        "Materials distinguish brushed anodized alloy, matte desert dust, and safety markings",
+        "All source files, scene paths, and render outputs are self-contained and verified"
+      ],
+      "tags": [
+        "cad",
+        "freecad",
+        "blender",
+        "kdenlive",
+        "cutaway",
+        "engineering",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "stylized-tavern-game-prop-pack",
+      "title": "Stylized Tavern Modular Game Prop Pack",
+      "difficulty": "intermediate",
+      "category": "game-asset-pack",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "Godot"
+      ],
+      "prompt": "Create a cohesive, game-ready pack of 8 stylized medieval tavern props (oak barrel, iron chandelier, carved mug, hearth cauldron, wall shield, wooden bench, candle cluster, hanging sign) in Blender via DCC-MCP with shared texel density, clean pivots, and glTF 2.0 export. Import the pack into Godot via DCC-MCP to assemble an interactive lit diorama room with orbit inspection camera.",
+      "deliverables": [
+        "Asset lineup sheet render showing all 8 props on a neutral studio cyclorama",
+        "In-engine Godot diorama hero screenshot and 8-second real-time camera flythrough video",
+        "Game-ready glTF/GLB prop pack with documented triangle counts and PBR maps",
+        "Complete docs/showcase/<slug>/ package (and optional Godot Web export if play-tested)"
+      ],
+      "quality_checklist": [
+        "Every prop has clean real-world scale, bottom-center pivot, and <= 5,000 triangles per hero piece",
+        "Consistent stylized color palette and roughness response across all 8 assets",
+        "glTF import into Godot preserves PBR metallic/roughness/normal maps without manual fixes",
+        "Real-time Godot viewport frame rate and lighting match the intended warm tavern mood",
+        "All third-party fonts or textures (if any) are strictly CC0/OFL and recorded in LICENSES.md"
+      ],
+      "tags": [
+        "game-assets",
+        "gltf",
+        "blender",
+        "godot",
+        "stylized",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "obsidian-volcanic-glass-lookdev",
+      "title": "Obsidian & Volcanic Glass Macro Lookdev",
+      "difficulty": "intermediate",
+      "category": "lookdev-turntable",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Maya",
+        "Nuke"
+      ],
+      "prompt": "Build a museum-grade macro lookdev study of fractured volcanic obsidian veined with glowing cooling magma and iridescent mineral sheen in Maya (Arnold) via DCC-MCP. Render multi-pass EXR AOVs (beauty, specular, emission, Z-depth, cryptomatte) and assemble a clean non-destructive Nuke compositing tree via DCC-MCP adding subtle optical bloom, lens vignette, and ACES color-managed delivery.",
+      "deliverables": [
+        "Final ACES-graded macro hero still (PNG) plus AOV breakdown contact sheet",
+        "6-second light-sweep or turntable video highlighting specular iridescence",
+        "Native Maya lookdev scene and Nuke .nk compositing script",
+        "Complete docs/showcase/<slug>/ package with color-space and AOV verification"
+      ],
+      "quality_checklist": [
+        "Conchoidal obsidian fracture edges catch crisp raking specular highlights",
+        "Multi-pass EXR AOVs reconstruct the beauty pass cleanly inside Nuke",
+        "Optical glow on magma veins stays tasteful without clipping surrounding dark glass",
+        "ACEScg -> sRGB display transform documented explicitly in environment records",
+        "Native Maya and Nuke files reopen cleanly without unresolved absolute paths"
+      ],
+      "tags": [
+        "lookdev",
+        "macro",
+        "maya",
+        "arnold",
+        "nuke",
+        "aov",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "floating-paper-origami-flocking",
+      "title": "Floating Paper Origami Flocking Simulation",
+      "difficulty": "advanced",
+      "category": "physics-vfx",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Houdini",
+        "Unreal Engine"
+      ],
+      "prompt": "Author a delicate flock of 150 folded origami cranes and paper butterflies sweeping through a sunlit gallery atrium. Use Houdini via DCC-MCP to simulate procedural wing-flap cycles, boid flocking trajectories, and Vellum paper-flutter deformation, then export USD/Alembic caches into Unreal Engine (or Blender) via DCC-MCP for translucent backlit paper shaders and cinematic Sequencer capture.",
+      "deliverables": [
+        "8-12 second cinematic simulation render (MP4, 24 or 30 fps)",
+        "Hero freeze-frame still showing backlit subsurface paper folds and motion blur",
+        "Houdini simulation setup summary and lightweight sample USD/Alembic cache",
+        "Complete docs/showcase/<slug>/ package with simulation frame-range metrics"
+      ],
+      "quality_checklist": [
+        "Flocking trajectories avoid self-clipping and exhibit organic banking/turning arcs",
+        "Subsurface translucency and subtle paper fiber roughness read clearly against backlight",
+        "Motion blur and depth of field enhance speed without smearing the hero crane silhouette",
+        "USD/Alembic frame rate and axis conversion verified accurately across hosts",
+        "Simulation seed, solver step count, and render settings documented for reproducibility"
+      ],
+      "tags": [
+        "vfx",
+        "simulation",
+        "flocking",
+        "houdini",
+        "unreal",
+        "usd",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "retro-synthesizer-audio-reactive-stage",
+      "title": "Retro Synthesizer Audio-Reactive Stage",
+      "difficulty": "advanced",
+      "category": "motion-graphics",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "Godot"
+      ],
+      "prompt": "Model a tactile 1980s analog polyphonic synthesizer with glowing VU meters, patch cables, brushed aluminum faceplate, and backlit rubber pads in Blender via DCC-MCP. Export to Godot via DCC-MCP to drive live audio-reactive LED bars, oscillating spectrum scopes, and interactive key/knob triggers using synthesized Web-safe audio.",
+      "deliverables": [
+        "Close-up product hero render of the synthesizer faceplate and patch cables",
+        "10-second audio-reactive performance capture (MP4 with verified audio stream)",
+        "Cleaned Blender model and Godot interactive scene",
+        "Complete docs/showcase/<slug>/ package with ffprobe audio verification"
+      ],
+      "quality_checklist": [
+        "Faceplate typography, knurled knobs, and patch jacks read cleanly at macro distance",
+        "Visual LED/VU meter pulses stay tightly synchronized with synthesized audio peaks",
+        "Interactive controls work cleanly via keyboard and pointer without audio clipping",
+        "Preview video audio stream verified with ffprobe and recorded in preview-audio.json if selected",
+        "All synthesized audio is original and free of third-party copyright encumbrances"
+      ],
+      "tags": [
+        "audio-reactive",
+        "synthesizer",
+        "product-viz",
+        "blender",
+        "godot",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "miniature-ramen-cart-night-rain",
+      "title": "Miniature Ramen Cart in Night Rain",
+      "difficulty": "intermediate",
+      "category": "lighting-atmosphere",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "3ds Max",
+        "Photoshop"
+      ],
+      "prompt": "Build an atmospheric late-night Japanese street ramen cart parked on wet asphalt under a warm glowing red chochin lantern and cool streetlamp reflections in 3ds Max via DCC-MCP. Paint custom fabric noren curtain artwork and rain-streaked puddle roughness masks in Photoshop via DCC-MCP, then render a moody cinematic still and slow push-in camera shot.",
+      "deliverables": [
+        "Cinematic 16:9 night rain hero render (PNG, >= 1920x1080)",
+        "6-second subtle camera push-in with rising broth steam and wet reflections (MP4)",
+        "Custom noren curtain texture maps and cleaned 3ds Max scene metadata",
+        "Complete docs/showcase/<slug>/ package with lighting breakdown"
+      ],
+      "quality_checklist": [
+        "Wet asphalt reflections mirror the warm lantern and cool blue skylight with realistic roughness breakup",
+        "Custom fabric noren artwork integrates naturally with soft cloth folds and subsurface glow",
+        "Steam wisps rise organically from the broth pot without obscuring key storytelling props",
+        "Shadow density preserves readable dark details without crushed blacks",
+        "Exact 3ds Max build, renderer version, and dcc-mcp-3dsmax adapter version recorded"
+      ],
+      "tags": [
+        "lighting",
+        "atmosphere",
+        "3dsmax",
+        "photoshop",
+        "night-scene",
+        "cross-dcc"
+      ]
+    },
+    {
+      "id": "parametric-ceramic-tea-set",
+      "title": "Parametric Celadon Ceramic Tea Set",
+      "difficulty": "beginner",
+      "category": "lookdev-turntable",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "OpenSCAD",
+        "Blender"
+      ],
+      "prompt": "Generate a minimalist fluted celadon ceramic teapot, pouring pitcher, and four matching tasting cups using parametric OpenSCAD scripts through DCC-MCP so wall thickness, spout curvature, and flute count are cleanly configurable. Import into Blender via DCC-MCP, arrange on a walnut tea tray with linen cloth, and render a serene daylight studio product shoot and 360-degree turntable.",
+      "deliverables": [
+        "Daylight studio hero product photograph (PNG, >= 1920x1080)",
+        "6-second smooth product turntable video (MP4)",
+        "Parameterized OpenSCAD source files and cleaned Blender studio scene",
+        "Complete docs/showcase/<slug>/ package with parametric dimensions documented"
+      ],
+      "quality_checklist": [
+        "OpenSCAD parameters cleanly regenerate all vessels with smooth high-resolution curve segments",
+        "Celadon glaze material shows realistic clearcoat specular highlights and subtle crackle/color pooling",
+        "Soft window-light studio setup creates gentle contact shadows on the walnut tray",
+        "Spout, lid seat, and handle proportions look ergonomic and physically grounded",
+        "Zero unattributed HDRI or texture assets; all public licenses recorded in LICENSES.md"
+      ],
+      "tags": [
+        "parametric",
+        "openscad",
+        "blender",
+        "product-viz",
+        "ceramic",
+        "beginner"
+      ]
+    },
+    {
+      "id": "sci-fi-cryo-pod-compositing-shot",
+      "title": "Sci-Fi Cryo-Pod Multi-Pass VFX Composite",
+      "difficulty": "advanced",
+      "category": "compositing",
+      "workflow_type": "cross-dcc",
+      "target_dccs": [
+        "Blender",
+        "Nuke"
+      ],
+      "prompt": "Stage a dramatic sci-fi cryo-pod awakening bay in Blender via DCC-MCP with frosted glass condensation, volumetric cold mist, and dual-tone cyan/amber status lighting. Render separated EXR passes (beauty, diffuse, specular, volume, Z-depth, emission, ID matte) and build a production-style Nuke compositing script via DCC-MCP with depth-based atmospheric haze, selective frosted-glass glow, chromatic aberration, and a wipe-reveal breakdown.",
+      "deliverables": [
+        "Final composited 16:9 shot still (PNG) and raw-vs-final wipe breakdown video (MP4)",
+        "Node-graph screenshot and cleaned Nuke .nk script",
+        "Cleaned Blender scene with explicit AOV render layer configuration",
+        "Complete docs/showcase/<slug>/ package documenting every compositing pass"
+      ],
+      "quality_checklist": [
+        "Wipe breakdown clearly demonstrates the visual lift from raw CG passes to final Nuke composite",
+        "Depth-driven fog and specular bloom enhance realism without washing out contrast",
+        "Frosted cryo-pod glass balances blurred interior silhouette visibility with crisp exterior frost",
+        "All EXR pass names and Nuke script paths are relative and verified reproducible",
+        "No synthetic or post-hoc fabricated MCP traces; every real tool call is logged honestly"
+      ],
+      "tags": [
+        "compositing",
+        "vfx",
+        "nuke",
+        "blender",
+        "aov",
+        "sci-fi",
+        "cross-dcc"
+      ]
+    }
+  ]
+}
