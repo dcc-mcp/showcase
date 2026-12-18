@@ -264,9 +264,10 @@ required.
 
 ## License
 
-Site code is [MIT](LICENSE). Each case records its source license and any
-separate reference-input limitations; the site license does not relicense
-third-party inputs.
+Site code is [MIT](LICENSE). Case-specific exclusions and upstream third-party
+asset notices are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+and each case's `LICENSES.md`; the site license does not relicense third-party
+inputs.
 
 ## Browser acceptance in CI
 

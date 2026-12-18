@@ -220,7 +220,7 @@ def _page(root, cases):
     records = '<ul class="tool-list agent-records">%s</ul>' % ''.join(rows) if rows else '<p>当前没有选录记录。</p>'
     return '''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-%s<meta name="theme-color" content="#101311"><link rel="stylesheet" href="../assets/site.css"></head>
+%s<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../assets/site.css"></head>
 <body class="agent-page"><a class="skip-link" href="#agent-content">跳到数据说明</a>
 <header class="site-header wrap"><a class="brand" href="../" aria-label="DCC-MCP Showcase 首页"><strong>DCC-MCP</strong><span>Showcase</span></a>
 <nav aria-label="主导航"><a href="../#works">作品合集</a><a href="./" aria-current="page">Agent 与数据</a><a href="https://dcc-mcp.github.io/">DCC-MCP 官网 ↗</a></nav></header>
