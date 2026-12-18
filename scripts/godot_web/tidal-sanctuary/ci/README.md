@@ -4,13 +4,13 @@ Install this directory as `scripts/godot_web/tidal-sanctuary/ci/` and the author
 
 The workflow has read-only repository permissions, no saved checkout credentials, no deploy step, and no upload except the explicit Actions artifact. Every generated project, save, browser profile, editor session, export and capture goes into a new directory under `RUNNER_TEMP`. The original checkout is never opened in Godot. The final tracked-file diff checks for mutation. Native rendering is run only in the approved hosted Xvfb job; local unit tests do not establish rendered acceptance.
 
-### Retained browser failure and safe-renderer candidate (2026-10-19)
+## Retained browser failure and safe-renderer candidate (2026-10-19)
 
 Head `3ff0eb1` [run 39089394037](https://github.com/dcc-mcp/showcase/actions/runs/39089394037) passed native authoring/input/save but failed both Web viewports immediately after real Begin. Audible samples exist, but the main-thread meter has multi-second gaps and cannot satisfy sustained-output evidence. The retained desktop failure snapshot additionally shows the first 32-second music source ending at audio clock 32.182857 and its replacement starting at 33.750204, a real 1.567-second source gap. The failure snapshot was collected after a diagnostic screenshot and is not relabeled as the earlier rejected window.
 
 The candidate now uses the runner's explicitly verified `/opt/google/chrome/chrome`, with the Chromium sandbox enabled, no forced graphics backend, and both Playwright's mute and unsafe-SwiftShader defaults excluded. Missing browser/WebGL capability fails; the harness never opts into unsafe rendering. Chrome may select its own software fallback; the actual context renderer is retained as diagnostic metadata. Runtime, source/PCM identity, strict meter density, cue/loop seam, actual-input and fresh-process restoration gates are unchanged. This configuration change is not a rendered performance or audio-success claim; exact-head hosted evidence must establish the result.
 
-### Exact-rendering optimization candidate
+## Exact-rendering optimization candidate
 
 The safe-browser head `ad1865e`, [run 39271590853](https://github.com/dcc-mcp/showcase/actions/runs/39271590853), passed the stronger native rendered-state/input/save checks but still failed fresh after-Begin audio-meter evidence in both Web sizes. Changing browser selection alone did not repair the stalls. That failed run and its real frames remain retained.
 
@@ -18,7 +18,7 @@ The next water candidate reuses the lattice hashes shared by the five existing f
 
 The actual restored native image exposed full-width English curly apostrophes in the shared CJK font. English story punctuation now uses compact ASCII quotes/apostrophes; Chinese punctuation and the font remain unchanged. New rendered images are still required.
 
-### Owned Web audio candidate
+## Owned Web audio candidate
 
 Head `a08ccc3`, [run 39280668738](https://github.com/dcc-mcp/showcase/actions/runs/39280668738), still failed both Web fresh-meter checks and the native chart-contact probe. These failures remain the baseline; fixture or export success does not replace actual-input acceptance.
 
