@@ -26,14 +26,14 @@
       "sha256": "ff49e6edc51fd85d8ea8d4a98ae878494e6bc818e7d94ab64ecf2358dfef1d7e"
     },
     {
-      "bytes": 4864,
+      "bytes": 4966,
       "path": "verify_recovery_lifecycle.py",
-      "sha256": "2d7d8bcac1bbb527b2cf0e0cf463b968dc27e84c57b5187b2aba9d55905a0394"
+      "sha256": "3cc118e51334298b8412592ec0ab11a24e77bc8ee85164757323a8b3d6c3d301"
     },
     {
-      "bytes": 1942,
+      "bytes": 1964,
       "path": "recovery_lifecycle_result.json",
-      "sha256": "c458d78d1aef82ee8da02236b194cb8f1c4d7493105f187cc24eb70ae680e42c"
+      "sha256": "98ef4128e135ad318c30560eaa76dd44eabfa9c6b894ccceaad40636a63d78ef"
     }
   ],
   "publication_decision": "unlisted_review_pending_real_host_tool_returns",

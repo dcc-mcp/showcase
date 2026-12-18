@@ -90,12 +90,12 @@ socket bridge 成功不能证明 MCP HTTP 已能完成 ZBrush 场景工作。本
 
 ## 复现验证
 
-`verify_live_host_evidence.py` 在不重跑 ZBrush 的前提下，复核发布的账本与两个 OBJ
+从仓库根目录运行 `verify_live_host_evidence.py`，在不重跑 ZBrush 的前提下，复核发布的账本与两个 OBJ
 产物：宿主身份、可逆改写、几何变化、产物哈希与几何、MCP 返回计数、已记录的 affinity
 限制、生命周期清理以及私有数据扫描。结果写入 `live_host_evidence_result.json`。
 
 ```
-python verify_live_host_evidence.py
+python docs/showcase/zbrush-mcp-live-host-demonstration/verify_live_host_evidence.py
 python scripts/validate_entry.py docs/showcase/zbrush-mcp-live-host-demonstration
 ```
 

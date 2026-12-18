@@ -31,14 +31,14 @@
       "sha256": "40c579f25ddc6dc3e4c1513ee62f46254ba14de59224347fccd9d5c20595b98a"
     },
     {
-      "bytes": 7302,
+      "bytes": 7544,
       "path": "audit_sdk_surface.py",
-      "sha256": "2d6720e8b362719cbb50689e7af96b6426914dcbddf660e4d8d673341052ab76"
+      "sha256": "da606bf7a64c5833e698e25868b49089a748b9a51d4573c4c9c76f659036506f"
     },
     {
-      "bytes": 2291,
+      "bytes": 2277,
       "path": "sdk_surface_audit_result.json",
-      "sha256": "5331b0aced5f992c13449efedf4265820c0956f241f0ea20dad043a5b54e2806"
+      "sha256": "8aaac33b530aba24c8c972d4383b4c0d2f49f4852fa2f9a2818e877097eb1416"
     }
   ],
   "publication_decision": "unlisted_review_pending_real_host_tool_returns",

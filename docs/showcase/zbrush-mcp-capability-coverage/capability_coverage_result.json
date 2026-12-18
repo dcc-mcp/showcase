@@ -1,6 +1,11 @@
 {
   "checks": [
     {
+      "name": "independent_inventory_binding",
+      "observed": "Expected coverage is bound to the independent tour, recovery and SDK inventories.",
+      "result": "pass"
+    },
+    {
       "name": "expected_inventory_integrity",
       "observed": "Expected inventory: 17 tools / 8 skills / 7 stages / 2 modes / 6 exit codes / 12 demo steps / 6 read-only / 11 destructive / 4 cases.",
       "result": "pass"

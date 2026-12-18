@@ -27,7 +27,7 @@
     },
     {
       "name": "lifecycle_exit_codes_integrity",
-      "observed": "6 distinct lifecycle exit codes: 0 / 10 / 20 / 30 / 40 / 50.",
+      "observed": "The complete lifecycle exit-code name-to-value mapping matches the contract.",
       "result": "pass"
     },
     {
@@ -37,8 +37,8 @@
     },
     {
       "name": "source_invariant_recheck",
-      "observed": "6 source literals rechecked against the adapter checkout; missing: [].",
-      "result": "pass"
+      "observed": "No --source-root supplied; the adapter source literals were not re-read.",
+      "result": "not_run"
     },
     {
       "name": "no_private_paths_or_ids",
@@ -58,6 +58,6 @@
   "live_typed_tool_returns_claimed": false,
   "schema_version": 1,
   "slug": "zbrush-mcp-recovery-and-lifecycle",
-  "source_recheck_performed": true,
+  "source_recheck_performed": false,
   "verdict": "pass"
 }

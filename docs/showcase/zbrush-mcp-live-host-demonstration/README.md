@@ -111,14 +111,14 @@ release is claimed.
 
 ## Reproducing the verification
 
-`verify_live_host_evidence.py` re-checks the published ledger and both OBJ
+From the repository root, `verify_live_host_evidence.py` re-checks the published ledger and both OBJ
 artifacts without rerunning ZBrush. It validates host identity, the reversible
 mutation, the geometry change, artifact hashes and geometry, MCP return counts,
 the documented affinity limitation, lifecycle cleanup and a private-data scan.
 The result is written to `live_host_evidence_result.json`.
 
 ```
-python verify_live_host_evidence.py
+python docs/showcase/zbrush-mcp-live-host-demonstration/verify_live_host_evidence.py
 python scripts/validate_entry.py docs/showcase/zbrush-mcp-live-host-demonstration
 ```
 

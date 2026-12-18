@@ -44,7 +44,13 @@
     },
     {
       "name": "mcp_http_scene_work_acceptance",
-      "observed": "NOT CLOSED. 3 of 7 MCP tools/call succeeded, all affinity:any catalog/dialog tools; the 4 main-affinity scene tools returned THREAD_AFFINITY_UNAVAILABLE. The real OBJ import, subdivision, measurement and export were done over Layer 1 socket-bridge JSON-RPC, not MCP tools/call. Socket-bridge success does not establish that MCP HTTP can complete ZBrush scene work, so the requested full MCP capability demonstration remains open. Closing it needs a separately authorized adapter-side dispatcher fix and a fresh live MCP HTTP scene-work run.",
+      "expected": "MCP HTTP tools/call completes ZBrush scene work.",
+      "observed": "NOT CLOSED. 3 of 7 MCP tools/call succeeded; the 4 main-affinity scene tools returned THREAD_AFFINITY_UNAVAILABLE. The real OBJ import, subdivision, measurement and export were done over Layer 1 socket-bridge JSON-RPC, not MCP tools/call.",
+      "result": "fail"
+    },
+    {
+      "name": "mcp_http_scene_work_fresh_run",
+      "observed": "Not performed. It requires a separately authorized adapter-side dispatcher fix and a fresh live MCP HTTP scene-work run.",
       "result": "not_run"
     },
     {

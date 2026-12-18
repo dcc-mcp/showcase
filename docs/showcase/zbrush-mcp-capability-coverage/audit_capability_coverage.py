@@ -36,10 +36,30 @@ def check(name, ok, observed):
 
 def main():
     ledger = load("capability_coverage.json")
+    tour = json.loads((HERE.parent / "zbrush-mcp-capability-tour" / "capability_matrix.json").read_text(encoding="utf-8"))
+    recovery = json.loads((HERE.parent / "zbrush-mcp-recovery-and-lifecycle" / "recovery_lifecycle_matrix.json").read_text(encoding="utf-8"))
+    sdk = json.loads((HERE.parent / "zbrush-mcp-sdk-surface-audit" / "sdk_tool_backing.json").read_text(encoding="utf-8"))
     exp = ledger["expected"]
     cov = ledger["coverage"]
     slugs = {c["slug"] for c in ledger["cases"]}
     checks = []
+    matrix_tools = {row["name"] for row in tour["tools"]}
+    matrix_skills = {skill for stage in tour["progressive_stages"] for skill in stage["skills"]}
+    matrix_stages = {stage["stage"] for stage in tour["progressive_stages"]}
+    matrix_steps = {row["demo_step"].split(".", 1)[0] for row in tour["tools"]}
+    matrix_read_only = {row["name"] for row in tour["tools"] if row["annotations"]["read_only"] is True}
+    matrix_destructive = {row["name"] for row in tour["tools"] if row["annotations"]["destructive"] is True}
+    checks.append(check("independent_inventory_binding",
+        set(exp["typed_tools"]) == matrix_tools
+        and set(exp["skills"]) == matrix_skills
+        and set(exp["stages"]) == matrix_stages
+        and set(exp["demo_steps"]) == matrix_steps
+        and set(exp["read_only_tools"]) == matrix_read_only
+        and set(exp["destructive_tools"]) == matrix_destructive
+        and exp["runtime_modes"] == tour["runtime_modes"]
+        and exp["lifecycle_exit_codes"] == recovery["lifecycle_exit_codes"]
+        and set(sdk["package_sdk_calls"]) >= set(sdk["distinct_sdk_calls"]),
+        "Expected coverage is bound to the independent tour, recovery and SDK inventories."))
     checks.append(check("expected_inventory_integrity",
         len(exp["typed_tools"]) == 17 and len(exp["skills"]) == 8
         and len(exp["stages"]) == 7 and len(exp["runtime_modes"]) == 2

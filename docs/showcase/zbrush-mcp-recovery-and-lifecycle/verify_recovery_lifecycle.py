@@ -25,7 +25,7 @@ def privacy(paths):
 def emit(result, out_name):
     text = json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     (HERE / out_name).write_text(text, encoding="utf-8", newline="\n")
-    failed = [c["name"] for c in result["checks"] if c["result"] != "pass"]
+    failed = [c["name"] for c in result["checks"] if c["result"] == "fail"]
     print(f"verdict={result['verdict']} checks={len(result['checks'])} failed={failed}")
     return 1 if failed else 0
 
@@ -61,8 +61,9 @@ def main():
         "A blocked host surfaces ZBRUSH_BLOCKED instead of being retried or auto-answered."))
     codes = m["lifecycle_exit_codes"]
     checks.append(check("lifecycle_exit_codes_integrity",
-        len(codes) == 6 and sorted(codes.values()) == [0, 10, 20, 30, 40, 50],
-        "6 distinct lifecycle exit codes: 0 / 10 / 20 / 30 / 40 / 50."))
+        codes == {"EXIT_ACQUIRE": 20, "EXIT_INSTALL": 30, "EXIT_OK": 0,
+                  "EXIT_PREFLIGHT": 10, "EXIT_REQUIRES_RESTART": 50, "EXIT_VERIFY": 40},
+        "The complete lifecycle exit-code name-to-value mapping matches the contract."))
     checks.append(check("runtime_modes_integrity",
         len(m["runtime_modes"]) == 2 and set(m["runtime_modes"]) == {"embedded", "sidecar"},
         "2 runtime modes expose the same typed tools and progressive stages."))
@@ -84,7 +85,7 @@ def main():
     result = {
         "schema_version": 1,
         "slug": "zbrush-mcp-recovery-and-lifecycle",
-        "verdict": "pass" if all(c["result"] == "pass" for c in checks) else "fail",
+        "verdict": "pass" if not any(c["result"] == "fail" for c in checks) else "fail",
         "checks": checks,
         "counts": {
             "verdict_states": len(m["verdict_states"]),

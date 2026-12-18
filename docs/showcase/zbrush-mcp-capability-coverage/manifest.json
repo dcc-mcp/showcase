@@ -26,14 +26,14 @@
       "sha256": "d556df6ce2682372f16e128f8eb8d64094c0ec17581008c287a8061deff48b55"
     },
     {
-      "bytes": 4119,
+      "bytes": 5714,
       "path": "audit_capability_coverage.py",
-      "sha256": "e6a4bcb65e4badd1b0fa1243dc2c05a4a1cfc15175909a04e4cbe6abcbe0e66f"
+      "sha256": "8344baa50c761c5dbbc2ef956c925a9b00e2b03586aaa0d037c329eb29c63844"
     },
     {
-      "bytes": 2533,
+      "bytes": 2719,
       "path": "capability_coverage_result.json",
-      "sha256": "65200bbad5a4e45646e432a3e620acf2326641f0917988ff7f2eaad1e76af942"
+      "sha256": "6808c5b43a8df0695746ced5a3dd9c7748324a207c4fd8974c6cfe9658a77017"
     }
   ],
   "publication_decision": "unlisted_review_pending_real_host_tool_returns",

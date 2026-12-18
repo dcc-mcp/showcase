@@ -32,8 +32,8 @@
     },
     {
       "name": "contract_recompute_from_skills_root",
-      "observed": "Re-derived 17 tool source files from the adapter checkout; all per-tool SDK call lists match the published ledger: True.",
-      "result": "pass"
+      "observed": "No --skills-root supplied; the shipped tools.yaml contracts were not re-read from an adapter checkout.",
+      "result": "not_run"
     },
     {
       "name": "no_private_paths_or_ids",
@@ -55,7 +55,7 @@
   },
   "live_typed_tool_returns_claimed": false,
   "missing_sdk_callables": [],
-  "recompute_performed": true,
+  "recompute_performed": false,
   "schema_version": 1,
   "slug": "zbrush-mcp-sdk-surface-audit",
   "verdict": "pass",
