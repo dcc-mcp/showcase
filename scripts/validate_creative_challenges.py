@@ -88,7 +88,7 @@ def _check_string_list(items, field_name, prefix, errors, *, pattern=None):
             continue
         if PRIVATE_PATH_RE.search(item):
             errors.append(f"{prefix}.{field_name}[{idx}]: contains private path or LAN IP")
-        if pattern and not pattern.match(item):
+        if pattern and not pattern.fullmatch(item):
             errors.append(f"{prefix}.{field_name}[{idx}]: invalid format {item!r}")
         if item in seen:
             errors.append(f"{prefix}.{field_name}[{idx}]: duplicate value {item!r}")
@@ -136,7 +136,7 @@ def validate_catalog(data, root=None):
                 errors.append(f"{prefix}: missing required field {field!r}")
 
         cid = challenge.get("id")
-        if not _is_nonempty_str(cid) or not ID_RE.match(cid):
+        if not _is_nonempty_str(cid) or not ID_RE.fullmatch(cid):
             errors.append(f"{prefix}.id: must be a non-empty kebab-case slug")
         else:
             if cid in seen_ids:
@@ -155,13 +155,13 @@ def validate_catalog(data, root=None):
             errors.append(f"{prefix}.prompt: must be a concrete brief (>= 60 characters)")
 
         difficulty = challenge.get("difficulty")
-        if difficulty not in ALLOWED_DIFFICULTIES:
+        if not isinstance(difficulty, str) or difficulty not in ALLOWED_DIFFICULTIES:
             errors.append(
                 f"{prefix}.difficulty: must be one of {sorted(ALLOWED_DIFFICULTIES)}, got {difficulty!r}"
             )
 
         workflow_type = challenge.get("workflow_type")
-        if workflow_type not in ALLOWED_WORKFLOW_TYPES:
+        if not isinstance(workflow_type, str) or workflow_type not in ALLOWED_WORKFLOW_TYPES:
             errors.append(
                 f"{prefix}.workflow_type: must be one of {sorted(ALLOWED_WORKFLOW_TYPES)}, got {workflow_type!r}"
             )
@@ -190,11 +190,14 @@ def validate_catalog(data, root=None):
             errors.append("docs/creative-challenges.md: file is missing")
         else:
             docs_text = docs_path.read_text(encoding="utf-8")
+            index_ids = set(DOC_INDEX_ID_RE.findall(docs_text))
             for cid in sorted(seen_ids):
                 if f"`{cid}`" not in docs_text:
                     errors.append(f"docs/creative-challenges.md: missing challenge id `{cid}`")
+                elif cid not in index_ids:
+                    errors.append(f"docs/creative-challenges.md: missing quick index row for `{cid}`")
             doc_ids = (
-                set(DOC_INDEX_ID_RE.findall(docs_text))
+                index_ids
                 | set(DOC_HEADER_ID_RE.findall(docs_text))
                 | set(DOC_BULLET_ID_RE.findall(docs_text))
             )

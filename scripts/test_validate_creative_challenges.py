@@ -46,7 +46,7 @@ class CreativeChallengesValidatorTests(unittest.TestCase):
             (root / "docs" / "showcase" / "CONTRACT.md").write_text("# Contract\n", encoding="utf-8")
             (root / "docs" / "agent-contribution-workflow.md").write_text("# Workflow\n", encoding="utf-8")
             (root / "docs" / "creative-challenges.md").write_text(
-                "# Challenges\n- `stylized-lantern-prop`\n", encoding="utf-8"
+                "# Challenges\n| `stylized-lantern-prop` | Lantern |\n", encoding="utf-8"
             )
             errors = validator.validate_catalog(sample_catalog(), root=root)
             self.assertEqual(errors, [])
@@ -104,7 +104,7 @@ class CreativeChallengesValidatorTests(unittest.TestCase):
             (root / "docs" / "showcase" / "CONTRACT.md").write_text("# Contract\n", encoding="utf-8")
             (root / "docs" / "agent-contribution-workflow.md").write_text("# Workflow\n", encoding="utf-8")
             (root / "docs" / "creative-challenges.md").write_text(
-                "# Challenges\n- `stylized-lantern-prop`\n", encoding="utf-8"
+                "# Challenges\n| `stylized-lantern-prop` | Lantern |\n", encoding="utf-8"
             )
             secret = outer / "secret.txt"
             secret.write_text("top-secret\n", encoding="utf-8")
@@ -130,7 +130,7 @@ class CreativeChallengesValidatorTests(unittest.TestCase):
             root = Path(tmp)
             (root / "docs").mkdir(parents=True)
             (root / "docs" / "creative-challenges.md").write_text(
-                "# Challenges\n- `stylized-lantern-prop`\n", encoding="utf-8"
+                "# Challenges\n| `stylized-lantern-prop` | Lantern |\n", encoding="utf-8"
             )
             errors = validator.validate_catalog(sample_catalog(), root=root)
             self.assertTrue(any("entry_contract" in err for err in errors))
@@ -189,6 +189,37 @@ class CreativeChallengesValidatorTests(unittest.TestCase):
                     any(f"stale or unknown challenge id `{stale_id}`" in err for err in errors),
                     f"expected stale error for {stale_id}, got {errors}",
                 )
+
+    def test_trailing_newline_id_and_tag_rejected(self):
+        data = sample_catalog()
+        data["challenges"][0]["id"] = "stylized-lantern-prop\n"
+        data["challenges"][0]["tags"] = ["maya\n", "blender"]
+        errors = validator.validate_catalog(data)
+        self.assertTrue(any(".id: must be a non-empty kebab-case slug" in err for err in errors))
+        self.assertTrue(any("invalid format 'maya\\n'" in err for err in errors))
+
+    def test_non_string_enum_values_rejected_without_type_error(self):
+        data = sample_catalog()
+        data["challenges"][0]["difficulty"] = []
+        data["challenges"][0]["workflow_type"] = {}
+        errors = validator.validate_catalog(data)
+        self.assertTrue(any("difficulty" in err for err in errors))
+        self.assertTrue(any("workflow_type" in err for err in errors))
+
+    def test_missing_quick_index_row_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs" / "showcase").mkdir(parents=True)
+            (root / "docs" / "showcase" / "CONTRACT.md").write_text("# Contract\n", encoding="utf-8")
+            (root / "docs" / "agent-contribution-workflow.md").write_text("# Workflow\n", encoding="utf-8")
+            (root / "docs" / "creative-challenges.md").write_text(
+                "# Challenges\n### 1. Lantern (`stylized-lantern-prop`)\n", encoding="utf-8"
+            )
+            errors = validator.validate_catalog(sample_catalog(), root=root)
+            self.assertTrue(
+                any("missing quick index row for `stylized-lantern-prop`" in err for err in errors),
+                f"expected missing quick index row error, got {errors}",
+            )
 
     def test_main_exit_codes(self):
         root = Path(__file__).resolve().parents[1]
