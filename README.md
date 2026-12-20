@@ -262,11 +262,9 @@ The compact download includes the analytic input, five native states, grouped
 image master, native preview and versioned recipes; no large media companion is
 required.
 
-## License
+## Orbit Post Office revision
 
-Site code is [MIT](LICENSE). Each case records its source license and any
-separate reference-input limitations; the site license does not relicense
-third-party inputs.
+The current GIMP → Godot → Kdenlive case publishes the station/worlds artwork, separate eight-letter gameplay evidence and the seven-second first-delivery film. Current game/art/film native projects are not publicly downloadable. The unchanged v1 ZIP is explicitly the historical icon prototype. Its earlier failure records remain available; recovery checks and recorded native runs are kept separate.
 
 ## Browser acceptance in CI
 
@@ -282,10 +280,6 @@ The smoke test checks gallery search/reset, every case's model/effort rows, the
 A seven-day artifact contains the actual screenshots and head/tree/browser
 identity report. Screenshots still require human visual inspection before a
 release; a green check is not artistic approval. This workflow does not deploy.
-
-## Orbit Post Office revision
-
-The current GIMP → Godot → Kdenlive case publishes the station/worlds artwork, separate eight-letter gameplay evidence and the seven-second first-delivery film. Current game/art/film native projects are not publicly downloadable. The unchanged v1 ZIP is explicitly the historical icon prototype. Its earlier failure records remain available; recovery checks and recorded native runs are kept separate.
 
 ## Optional browser demos
 
@@ -322,3 +316,9 @@ asset, SHA-256 and license path and writes only `_model-preview-pilot/`.
 tests a clearly synthetic software fixture in Chromium, separately from genuine
 DCC production/visual acceptance. Nothing from that harness enters `_site/`.
 Run `python scripts/test_model_previews.py` with the ordinary site checks.
+
+## License
+
+Site code is [MIT](LICENSE). Each case records its source license and any
+separate reference-input limitations; the site license does not relicense
+third-party inputs.
