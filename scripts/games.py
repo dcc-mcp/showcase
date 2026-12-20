@@ -51,7 +51,7 @@ def pages(cases, demos, root):
                            for other in selected if other['slug'] != slug)
         result['games/%s/index.html' % slug] = '''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-%s<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/games.css">
+%s<meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/games.css">
 <script src="../../assets/games.js" defer></script></head><body class="game-page">
 <a class="skip-link" href="#game-stage">跳到游戏</a>
 <header class="site-header wrap"><a class="brand" href="../../"><strong>DCC-MCP</strong><span>Showcase</span></a>

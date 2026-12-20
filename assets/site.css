@@ -399,7 +399,9 @@ html[lang="en"] .filter-label { min-width: 78px; }
 .media-fallback a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Dawnkeep mobile scroll safety */
-.playable-section[data-play-case="dawnkeep-defense"][data-play-open="true"] .playable-actions { position: sticky; top: 76px; z-index: 30; background: var(--bg); padding-block: 8px; margin-block: 0; border-bottom: 1px solid var(--line); }
+html:has(.playable-section[data-play-case="dawnkeep-defense"][data-play-open="true"]) { scroll-padding-top: 0; }
+body:has(.playable-section[data-play-case="dawnkeep-defense"][data-play-open="true"]) .site-header { position: static; }
+.playable-section[data-play-case="dawnkeep-defense"][data-play-open="true"] .playable-actions { position: sticky; top: 0; z-index: 30; background: var(--bg); padding-block: 8px; margin-block: 0; border-bottom: 1px solid var(--line); }
 .playable-section[data-play-case="dawnkeep-defense"] .playable-actions > :not([hidden]) { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Responsive breakpoints */
@@ -436,12 +438,13 @@ html[lang="en"] .filter-label { min-width: 78px; }
 }
 
 @media (max-width: 767px) {
+  html { scroll-padding-top: 16px; }
   .wrap { padding-inline: 20px; }
-  .site-header { min-height: 64px; gap: 10px; padding-block: 12px; }
+  .site-header { position: static; min-height: 64px; gap: 10px; padding-block: 12px; }
   .brand { font-size: 17px; gap: 7px; }
   .brand span { font-size: 13px; }
-  .site-header nav { width: 100%; gap: 18px; flex-wrap: wrap; font-size: 12px; }
-  .site-header .language-switcher { margin-left: 0; }
+  .site-header:not(.gallery-header) nav { width: 100%; gap: 18px; flex-wrap: wrap; font-size: 12px; }
+  .site-header:not(.gallery-header) .language-switcher { margin-left: 0; }
   .language-switcher a { min-height: 44px; }
   .hero { padding-top: 38px; padding-bottom: 28px; }
   .hero h1 { font-size: clamp(32px, 8.5vw, 46px); line-height: 1.24; overflow-wrap: break-word; }
