@@ -1,6 +1,7 @@
 ---
 name: dcc-showcase-production
 description: Create, revise, or accept a DCC-MCP showcase with real host output, reproducible assets, media and interaction review, and evidence-backed publication boundaries. Use for showcase production and case acceptance, not generic adapter development or site-only styling.
+compatibility: "Agent-host guidance; no MCP tools or host runtime are installed by this Skill; dcc-mcp-core 0.22.2+ for cases that use DCC-MCP"
 metadata:
   version: 1.1.0
 ---

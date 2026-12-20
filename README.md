@@ -26,6 +26,57 @@ Start with [installation and agent setup](https://dcc-mcp.github.io/agents)
 Each case links its software adapters. The official site's broader
 [examples](https://dcc-mcp.github.io/examples) remain a separate entry point.
 
+## Install the official CLI
+
+The `dccmcp` command and its `dcc-mcp-cli` compatibility alias come from the
+dedicated [DCCMCP CLI](https://github.com/dcc-mcp/dcc-mcp-cli) repository.
+Use this CLI as the standard installation and enablement path for every
+shell-capable agent. The gallery itself is a published website and a case
+repository; it does not install a DCC adapter by itself.
+
+When the CLI is missing, ask the user before installing the official release.
+Download and review the installer before running it:
+
+```powershell
+# Linux/macOS
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+
+# Windows PowerShell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+The installer puts `dccmcp` on `PATH` and creates `dcc-mcp-cli` as a
+compatibility alias. Keep the build current through the CLI release manifest:
+
+```bash
+dccmcp update check
+dccmcp update apply
+```
+
+Discover installed adapters and plan a host installation through the official
+CLI. Review the returned JSON plan before executing it:
+
+```bash
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type <host>
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"key":"value"}'
+dccmcp install --dcc-type <host> --json
+dccmcp install --dcc-type <host> --execute --json
+```
+
+See the organization's
+[adapter install runbook](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop)
+for verification, upgrade and removal. The hosted adapters must provide a
+compatible `dcc-mcp-core` runtime (0.22.2 or newer). This static gallery has no
+Python package manifest and does not add one; its checked-in site checks use
+Python 3.12 with the standard library.
+
 ## Start with a work
 
 - Animation and denoising: [Brass Pendulum](docs/showcase/brass-pendulum-denoise/README.md)
