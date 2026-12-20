@@ -10,7 +10,7 @@ visual outputs honestly, and open a clean pull request to `dcc-mcp/showcase`.
 - Load the canonical production Skill: [`skills/dcc-showcase-production/SKILL.md`](../skills/dcc-showcase-production/SKILL.md).
 - Read the publication contract: [`docs/showcase/CONTRACT.md`](showcase/CONTRACT.md).
 - Ensure `git-lfs` is installed (`git lfs install`) before committing binary media under `media/`.
-- Have at least one live DCC host and matching `dcc-mcp` adapter running (via `dcc-mcp-cli` + Gateway or per-DCC MCP server).
+- Have at least one live DCC host and matching `dcc-mcp` adapter running (via `dccmcp` + Gateway, or its `dcc-mcp-cli` compatibility alias, or a per-DCC MCP server).
 
 ---
 
@@ -31,16 +31,18 @@ visual outputs honestly, and open a clean pull request to `dcc-mcp/showcase`.
 Always drive DCC hosts through typed `dcc-mcp` skills rather than raw ad-hoc host scripts:
 
 ```text
-Gateway CLI + REST (default for autonomous agents):
-1. Discover: dcc-mcp-cli search --query "<capability>" --dcc-type <dcc>
-2. Inspect:  dcc-mcp-cli describe --tool-slug <slug>
-3. Execute:  dcc-mcp-cli call --tool-slug <slug> --arguments '{...}'
+Gateway CLI + REST (default for autonomous agents; `dcc-mcp-cli` is a compatibility alias):
+1. Discover: dccmcp search --query "<capability>" --dcc-type <dcc>
+2. Inspect:  dccmcp describe <slug>
+3. Execute:  dccmcp call <slug> --json '{...}'
 
 Per-DCC MCP Server (direct connection):
 1. Discover: search_skills(query="<capability>")
 2. Activate: load_skill("<skill-name>")
 3. Execute:  call the typed skill tool with validated arguments
 ```
+
+- For larger payloads or tracked gateway runs, use `--json-file <path>` (or `-` for stdin) and optionally pass `--require-gateway --agent-session-id <session-id>` on `dccmcp call`.
 
 - Record every real MCP tool call (tool name, key parameters, status, and sanitized summary) for the case's process log.
 - For cross-DCC challenges, verify interchange integrity (scale, up-axis, UVs, material slots, frame rate) on import into the downstream host.
@@ -52,9 +54,9 @@ Per-DCC MCP Server (direct connection):
 
 Produce the deliverables listed in the chosen challenge's `deliverables` array:
 
-- **Hero cover image**: clean 16:9 (or challenge-specified) PNG/WebP render.
+- **Hero cover image**: clean 16:9 (or challenge-specified) gallery still conforming to [`docs/showcase/CONTRACT.md`](showcase/CONTRACT.md) §4: width `<= 1600px`, PNG `<= 400 KB` or JPEG q82 when a PNG would exceed 400 KB (keep higher-resolution `>= 1920x1080` masters archived externally or in Releases rather than committed inside `docs/showcase/<slug>/`). Note that `validate_entry.py` and `build_site.py` only enforce image dimensions on `.png`, `.jpg`, and `.jpeg`; do not use `.webp` for validated showcase stills.
 - **Process / breakdown stills**: intermediate geometry, wireframe/clay, AOV, or native viewport captures (never fabricated or painted over).
-- **Turntable / motion clip** (when applicable): MP4 (H.264, `yuv420p`, web-safe). Inspect audio streams with `ffprobe`; if the clip is intentionally silent or carries audio, record exact stream evidence in `assets/preview-audio.json` when selected for the gallery.
+- **Turntable / motion clip** (when applicable): MP4 (H.264, `yuv420p`, web-safe; `width 1280`, `<= 60 s` per [`docs/showcase/CONTRACT.md`](showcase/CONTRACT.md) §4, archiving higher-resolution masters externally if needed). Inspect audio streams with `ffprobe`; if the clip is intentionally silent or carries audio, record exact stream evidence in `assets/preview-audio.json` when selected for the gallery.
 - **Honest visual review**: inspect every rendered frame against the challenge's `quality_checklist`. Log any remaining defects or untested steps explicitly as `not_run` or `fail` with `expected` and `observed` notes.
 
 ---
@@ -76,7 +78,9 @@ Every complete case must choose **exactly one** publication state:
 
 - **Select for the gallery**:
   - Add the case entry to `collection.json` (`cases` array) with accurate `environment`, `model_attribution`, `revision_notes`, `cover`, `results`, `checks`, `limitations`, and `resources`.
-  - Add the corresponding English/Chinese localization file under `locales/en/cases/<slug>.json` (following [`docs/LOCALIZATION.md`](LOCALIZATION.md)).
+  - Add the localization file matching the source prose language (following [`docs/LOCALIZATION.md`](LOCALIZATION.md)):
+    - **English-source cases** (including all 14 challenges in `creative-challenges.json`): add Simplified Chinese translations to `locales/zh/collection.json` (or `locales/zh/cases/<slug>.json`), otherwise `build_site.py` blocks publication.
+    - **Chinese-source cases**: add English presentation translations to `locales/en/cases/<slug>.json` (target values must not contain Chinese characters).
 - **Archive without publishing to the homepage**:
   - Register `<slug>` in `unlisted-cases.json` with status `"review"` or `"unlisted"` and an explicit reason.
 

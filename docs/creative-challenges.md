@@ -34,7 +34,7 @@ and human creators building reproducible showcases with `dcc-mcp`.
 ### 1. Solarpunk Botanical Observatory (`solarpunk-botanical-observatory`)
 - **Difficulty**: `intermediate` · **Target DCCs**: Blender, GIMP · **Tags**: `architecture`, `solarpunk`, `blender`, `gimp`, `lighting`, `cross-dcc`
 - **Prompt**: Build a sunlit solarpunk glass-and-timber botanical observatory perched on a terraced cliff. Use Blender through DCC-MCP to construct a geodesic brass-ribbed dome, spiraling conservatory walkways, planter beds, and warm golden-hour lighting with volumetric sunbeams. Export a clean UV/color plate or glass decal atlas to GIMP via DCC-MCP to author stained-glass botanical motifs and signage, then re-import and render a 16:9 hero still plus an orbiting reveal clip.
-- **Deliverables**: 16:9 hero render (`>= 1920x1080`), 8–12s orbital turntable video (MP4), cleaned native `.blend` + stained-glass decal, and complete `docs/showcase/<slug>/` package.
+- **Deliverables**: 16:9 hero render (`width <= 1600px`, PNG `<= 400 KB` or JPEG q82; optional `>= 1920x1080` master archived externally), 8–12s orbital turntable video (MP4), cleaned native `.blend` + stained-glass decal, and complete `docs/showcase/<slug>/` package.
 
 ### 2. Clockwork Alchemist Lantern (`clockwork-alchemist-lantern`)
 - **Difficulty**: `intermediate` · **Target DCCs**: Maya, Blender · **Tags**: `hero-prop`, `lookdev`, `turntable`, `maya`, `blender`, `usd`, `cross-dcc`
@@ -59,7 +59,7 @@ and human creators building reproducible showcases with `dcc-mcp`.
 ### 6. Procedural Kinetic Typography Ident (`procedural-kinetic-typography-ident`)
 - **Difficulty**: `intermediate` · **Target DCCs**: Blender, Kdenlive · **Tags**: `motion-graphics`, `typography`, `blender`, `kdenlive`, `video`, `cross-dcc`
 - **Prompt**: Produce a snappy 8-second open-source studio broadcast ident featuring extruded geometric typography, reactive glass/metal tiles, and crisp camera rack-focus transitions in Blender via DCC-MCP. Assemble the rendered sequence, title slate, and rhythmic pacing cuts inside a Kdenlive timeline via DCC-MCP.
-- **Deliverables**: 8-second motion graphics ident (MP4, 1080p), three keyframe stills, editable Blender scene + Kdenlive timeline, and complete `docs/showcase/<slug>/` package.
+- **Deliverables**: Final 8-second motion graphics ident (MP4, `width <= 1280px` for gallery; optional 1080p master archived externally), three keyframe stills, editable Blender scene + Kdenlive timeline, and complete `docs/showcase/<slug>/` package.
 
 ### 7. Desert Monorail Freight Cutaway (`desert-monorail-freight-cutaway`)
 - **Difficulty**: `advanced` · **Target DCCs**: FreeCAD, Blender, Kdenlive · **Tags**: `cad`, `freecad`, `blender`, `kdenlive`, `cutaway`, `engineering`, `cross-dcc`

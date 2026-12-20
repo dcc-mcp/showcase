@@ -3,13 +3,19 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote, urlsplit
 
 ALLOWED_DIFFICULTIES = {"beginner", "intermediate", "advanced"}
 ALLOWED_WORKFLOW_TYPES = {"single-dcc", "cross-dcc"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TAG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DOC_INDEX_ID_RE = re.compile(r"^\|\s*`([a-z0-9]+(?:-[a-z0-9]+)*)`\s*\|", re.MULTILINE)
+DOC_HEADER_ID_RE = re.compile(r"^###\s+\d+\.\s+.+\(`([a-z0-9]+(?:-[a-z0-9]+)*)`\)\s*$", re.MULTILINE)
+DOC_BULLET_ID_RE = re.compile(r"^[-*]\s+`([a-z0-9]+(?:-[a-z0-9]+)*)`\s*$", re.MULTILINE)
 PRIVATE_PATH_RE = re.compile(
-    r"(?:[A-Za-z]:\\Users\\|/Users/|/home/|\\\\[A-Za-z0-9_.-]+\\|\b192\.168\.\d+\.\d+\b|\b10\.\d+\.\d+\.\d+\b)"
+    r"(?:\b[A-Za-z]:[\\/]|\\\\[A-Za-z0-9_.-]+[\\/]|/(?:Users|home)/[^/\s]+|file:///|"
+    r"\b192\.168\.\d+\.\d+\b|\b10\.\d+\.\d+\.\d+\b|\b172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+\b)",
+    re.IGNORECASE,
 )
 
 REQUIRED_TOP_FIELDS = (
@@ -40,6 +46,37 @@ def _is_nonempty_str(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _resolve_repo_file(raw, root_path):
+    """Resolve a repo-relative file without traversal, drive, or symlink escapes."""
+    if not _is_nonempty_str(raw) or any(ord(c) < 32 for c in raw):
+        return None
+    try:
+        parsed = urlsplit(raw)
+    except ValueError:
+        return None
+    if parsed.scheme or parsed.netloc or parsed.query or parsed.fragment:
+        return None
+    path = parsed.path
+    for _ in range(4):
+        decoded = unquote(path)
+        if decoded == path:
+            break
+        path = decoded
+    if (
+        not path
+        or "%" in path
+        or "\\" in path
+        or ":" in path
+        or path.startswith("/")
+        or any(not part or part.startswith(".") for part in path.split("/"))
+    ):
+        return None
+    target = (root_path / path).resolve()
+    if not target.is_relative_to(root_path.resolve()) or not target.is_file():
+        return None
+    return target
+
+
 def _check_string_list(items, field_name, prefix, errors, *, pattern=None):
     if not isinstance(items, list) or not items:
         errors.append(f"{prefix}.{field_name}: must be a non-empty list of strings")
@@ -68,15 +105,19 @@ def validate_catalog(data, root=None):
             errors.append(f"missing required top-level field {field!r}")
 
     for field in ("schema_version", "catalog_id", "title", "description", "entry_contract", "workflow_guide"):
-        if field in data and not _is_nonempty_str(data[field]):
-            errors.append(f"{field}: must be a non-empty string")
+        if field in data:
+            val = data[field]
+            if not _is_nonempty_str(val):
+                errors.append(f"{field}: must be a non-empty string")
+            elif PRIVATE_PATH_RE.search(val):
+                errors.append(f"{field}: contains private path or LAN IP")
 
     if root is not None:
         root_path = Path(root)
         for ref_field in ("entry_contract", "workflow_guide"):
             rel = data.get(ref_field)
-            if _is_nonempty_str(rel) and not (root_path / rel).is_file():
-                errors.append(f"{ref_field}: referenced file {rel!r} does not exist")
+            if _is_nonempty_str(rel) and _resolve_repo_file(rel, root_path) is None:
+                errors.append(f"{ref_field}: referenced file {rel!r} is missing or escapes repository root")
 
     challenges = data.get("challenges")
     if not isinstance(challenges, list) or not challenges:
@@ -136,6 +177,12 @@ def validate_catalog(data, root=None):
             and len(challenge["target_dccs"]) < 2
         ):
             errors.append(f"{prefix}.target_dccs: cross-dcc workflow requires at least 2 target_dccs")
+        elif (
+            workflow_type == "single-dcc"
+            and isinstance(challenge.get("target_dccs"), list)
+            and len(challenge["target_dccs"]) != 1
+        ):
+            errors.append(f"{prefix}.target_dccs: single-dcc workflow requires exactly 1 target_dcc")
 
     if root is not None:
         docs_path = Path(root) / "docs" / "creative-challenges.md"
@@ -146,6 +193,13 @@ def validate_catalog(data, root=None):
             for cid in sorted(seen_ids):
                 if f"`{cid}`" not in docs_text:
                     errors.append(f"docs/creative-challenges.md: missing challenge id `{cid}`")
+            doc_ids = (
+                set(DOC_INDEX_ID_RE.findall(docs_text))
+                | set(DOC_HEADER_ID_RE.findall(docs_text))
+                | set(DOC_BULLET_ID_RE.findall(docs_text))
+            )
+            for doc_id in sorted(doc_ids - seen_ids):
+                errors.append(f"docs/creative-challenges.md: stale or unknown challenge id `{doc_id}`")
 
     return errors
 

@@ -18,7 +18,7 @@
       ],
       "prompt": "Build a sunlit solarpunk glass-and-timber botanical observatory perched on a terraced cliff. Use Blender through DCC-MCP to construct a geodesic brass-ribbed dome, spiraling conservatory walkways, planter beds, and warm golden-hour lighting with volumetric sunbeams. Export a clean UV/color plate or glass decal atlas to GIMP via DCC-MCP to author stained-glass botanical motifs and signage, then re-import and render a 16:9 hero still plus an orbiting reveal clip.",
       "deliverables": [
-        "16:9 hero render (PNG, >= 1920x1080) with clean framing and golden-hour atmosphere",
+        "16:9 hero render (width <= 1600px, PNG <= 400 KB or JPEG q82; optional >= 1920x1080 master archived externally) with clean framing and golden-hour atmosphere",
         "8-12 second orbital turntable or camera glide video (MP4, H.264)",
         "Cleaned native .blend scene with relative or packed public textures and stained-glass decal",
         "Complete docs/showcase/<slug>/ package (README.md, manifest.json, validation.json, LICENSES.md)"
@@ -186,7 +186,7 @@
       ],
       "prompt": "Produce a snappy 8-second open-source studio broadcast ident featuring extruded geometric typography, reactive glass/metal tiles, and crisp camera rack-focus transitions in Blender via DCC-MCP. Assemble the rendered sequence, title slate, and rhythmic pacing cuts (plus optional royalty-free/synthesized audio cues) inside a Kdenlive timeline via DCC-MCP.",
       "deliverables": [
-        "Final 8-second motion graphics ident (MP4, 1080p, 30 or 60 fps)",
+        "Final 8-second motion graphics ident (MP4, H.264, width <= 1280px for gallery; optional 1080p master archived externally)",
         "Three keyframe stills representing opening, peak transition, and final brand lockup",
         "Editable Blender scene and Kdenlive project timeline",
         "Complete docs/showcase/<slug>/ package with ffprobe stream metadata"
@@ -388,7 +388,7 @@
       ],
       "prompt": "Build an atmospheric late-night Japanese street ramen cart parked on wet asphalt under a warm glowing red chochin lantern and cool streetlamp reflections in 3ds Max via DCC-MCP. Paint custom fabric noren curtain artwork and rain-streaked puddle roughness masks in Photoshop via DCC-MCP, then render a moody cinematic still and slow push-in camera shot.",
       "deliverables": [
-        "Cinematic 16:9 night rain hero render (PNG, >= 1920x1080)",
+        "Cinematic 16:9 night rain hero render (width <= 1600px, PNG <= 400 KB or JPEG q82; optional >= 1920x1080 master archived externally)",
         "6-second subtle camera push-in with rising broth steam and wet reflections (MP4)",
         "Custom noren curtain texture maps and cleaned 3ds Max scene metadata",
         "Complete docs/showcase/<slug>/ package with lighting breakdown"
@@ -421,7 +421,7 @@
       ],
       "prompt": "Generate a minimalist fluted celadon ceramic teapot, pouring pitcher, and four matching tasting cups using parametric OpenSCAD scripts through DCC-MCP so wall thickness, spout curvature, and flute count are cleanly configurable. Import into Blender via DCC-MCP, arrange on a walnut tea tray with linen cloth, and render a serene daylight studio product shoot and 360-degree turntable.",
       "deliverables": [
-        "Daylight studio hero product photograph (PNG, >= 1920x1080)",
+        "Daylight studio hero product photograph (width <= 1600px, PNG <= 400 KB or JPEG q82; optional >= 1920x1080 master archived externally)",
         "6-second smooth product turntable video (MP4)",
         "Parameterized OpenSCAD source files and cleaned Blender studio scene",
         "Complete docs/showcase/<slug>/ package with parametric dimensions documented"
