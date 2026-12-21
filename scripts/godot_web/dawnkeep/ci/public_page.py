@@ -717,10 +717,16 @@ class Session:
     def case_viewport_fit(self, frame):
         observed = self.page.evaluate('''() => {
             const section=document.querySelector('[data-playable]');
+            const header=document.querySelector('.site-header');
+            const exit=section.querySelector('[data-play-exit]');
             const rect=n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom};};
+            const er=rect(exit);
+            const hit=document.elementFromPoint(er.x+er.width/2, er.y+er.height/2);
             return {width:innerWidth,height:innerHeight,open:section.dataset.playOpen,
+                header:header ? rect(header) : null,
+                exit_hit_ok:Boolean(hit && (hit===exit || exit.contains(hit))),
                 actions:rect(section.querySelector('.playable-actions')),
-                exit:rect(section.querySelector('[data-play-exit]')),
+                exit:er,
                 frame:rect(section.querySelector('iframe'))};
         }''')
         require(observed['open'] == 'true', 'Dawnkeep case did not enable viewport-fit controls')
@@ -731,6 +737,12 @@ class Session:
                     'Case ' + key + ' is not wholly reachable in the actual viewport: ' + json.dumps(observed))
         require(observed['exit']['height'] >= 44 and observed['exit']['width'] >= 44,
                 'Case Exit lacks a 44px touch target')
+        if observed['header'] and observed['header']['bottom'] > 0:
+            h, a = observed['header'], observed['actions']
+            overlaps = not (h['bottom'] <= a['y'] + 1 or h['y'] >= a['bottom'] - 1
+                            or h['right'] <= a['x'] + 1 or h['x'] >= a['right'] - 1)
+            require(not overlaps, 'Site header overlaps the Dawnkeep actions toolbar: ' + json.dumps(observed))
+        require(observed['exit_hit_ok'], 'Case Exit button is covered by another element: ' + json.dumps(observed))
         require(observed['actions']['bottom'] <= observed['frame']['y'] + 1,
                 'Case toolbar overlaps the native iframe')
         box = frame.locator('#canvas').bounding_box()
