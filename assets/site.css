@@ -410,7 +410,8 @@ body:has(.playable-section[data-play-case="dawnkeep-defense"][data-play-open="tr
 @media (min-width: 1700px) { .gallery-main .work-wall, .gallery-main .work-wall.has-many { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 @media (max-width: 1199px) {
-  .gallery-header { padding-inline: 28px; gap: 16px; flex-wrap: wrap; }
+  html:has(.gallery-header) { scroll-padding-top: 20px; }
+  .gallery-header { position: static; padding-inline: 28px; gap: 16px; flex-wrap: wrap; }
   .gallery-header .brand { flex: 0 0 auto; }
   .gallery-header nav { gap: 16px; }
   .gallery-header .header-search { order: 4; flex-basis: 100%; max-width: none; }
