@@ -49,10 +49,10 @@ This Skill is agent-readable guidance with references, a template and a
 read-only checker. It declares no MCP tools and installs no host runtime, so it
 intentionally has no `tools.yaml` or `metadata.dcc-mcp.tools` sidecar; the
 Core tool-manifest contract applies to Skills that expose MCP tools. Use the
-official `dccmcp` CLI for adapter installation and enablement, and keep the
-host-provided `dcc-mcp-core` runtime at 0.22.2 or newer for cases produced
-through DCC-MCP. Installing this Skill alone does not install or enable a DCC
-adapter.
+official `dccmcp` CLI for adapter installation and enablement, and use a
+`dcc-mcp-core` runtime version compatible with the target host adapter for cases
+produced through DCC-MCP. Installing this Skill alone does not install or enable
+a DCC adapter.
 
 For future distribution integrations, reference this pinned source or generate
 byte-identical copies using the owning ecosystem's packaging pipeline and verify

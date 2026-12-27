@@ -76,7 +76,7 @@ dccmcp install --dcc-type <host> --execute --json
 See the organization's
 [adapter install runbook](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop)
 for verification, upgrade and removal. The hosted adapters must provide a
-compatible `dcc-mcp-core` runtime (0.22.2 or newer). This static gallery has no
+compatible `dcc-mcp-core` runtime for the target host adapter. This static gallery has no
 Python package manifest and does not add one; its checked-in site checks use
 Python 3.12 with the standard library.
 
