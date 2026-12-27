@@ -51,9 +51,10 @@ Get-Content -Raw .\install-cli.ps1
 
 The Unix installer writes `dccmcp` and creates `dcc-mcp-cli` as a compatibility
 alias in `~/.local/bin` by default without modifying `PATH`. If the installer
-reports that this directory is not on `PATH`, add it (for example,
-`export PATH="$HOME/.local/bin:$PATH"`) and open a new shell before running
-`dccmcp`. Keep the build current through the CLI release manifest:
+reports that this directory is not on `PATH`, run
+`export PATH="$HOME/.local/bin:$PATH"` to use `dccmcp` in the current shell; to
+persist it across new shells, add that line to your shell startup file (such as
+`~/.bashrc` or `~/.zshrc`). Keep the build current through the CLI release manifest:
 
 ```bash
 dccmcp update check
